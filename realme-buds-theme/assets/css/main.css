@@ -1,0 +1,4201 @@
+/* =====================
+   BASE (DESKTOP)
+===================== */
+
+
+:root {
+    --vh: 1vh;
+}
+
+@supports (height: 100dvh) {
+    .full-height {
+        height: 100dvh;
+    }
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+h3 {
+    font-size: 37px;
+    line-height: 1.3;
+    font-weight: 600;
+}
+h2{
+      font-size: 37px;
+}
+p {
+    font-size: 16px;
+}
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow-x: hidden;
+}
+
+/* FIX 100vh MOBILE (QUAN TRỌNG) */
+
+/* LAYOUT */
+/* Container tổng */
+.banner-story {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+height: auto;
+height: auto;
+    min-height: 500px;
+    overflow: hidden;
+    background-color: #000;
+}
+.banner-text {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    /* Đổi từ flex-start sang center để logo và chữ thẳng hàng dọc */
+    align-items: center; 
+    padding-top: 40px;
+    text-align: center; 
+    color: #fff;
+}
+/* Xử lý lớp nền */
+.banner-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+.banner-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 2;
+}
+
+/* Căn giữa nội dung */
+.banner-content-wrapper {
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    display: flex;
+    align-items: center; 
+    /* Đổi từ center sang flex-end để đẩy toàn bộ sang phải */
+   justify-content: center;
+    /* Thêm padding-right để cụm nội dung không dính sát mép phải màn hình */
+    padding-right: 0%; 
+}
+
+/* 1. Đẩy ảnh và chữ gần nhau hơn */
+.container-flex {
+    display: flex;
+    align-items: center;
+  justify-content: center; /* Nội dung bên trong cụm vẫn đi cùng nhau */
+    gap: 30px; /* Khoảng cách sát giữa ảnh và chữ */
+    width: auto; /* Để container co lại theo nội dung */
+    max-width: none;
+    margin: 0;
+    transform: translateY(-10px);
+}
+
+/* 2. Phần hình ảnh bên trái */
+.banner-visual {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end; /* Ảnh đẩy về giữa để chạm gần cụm chữ */
+}
+.banner-visual img {
+    max-width: 480px; 
+    height: auto;
+    filter: drop-shadow(0 15px 40px rgba(0,0,0,0.6));
+}
+
+
+.banner-text {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; 
+    text-align: left;
+    color: #fff;
+}
+
+/* LOGO TO NHƯ TIÊU ĐỀ */
+.realme-logo {
+    height: 55px; 
+    width: auto;
+    margin-bottom: 5px;
+    opacity: 1;
+}
+
+/* DÒNG DƯỚI NHỎ VÀ SANG TRỌNG */
+.main-slogan {
+    font-size: 20px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 1);
+    margin: 0;
+    padding: 0; /* Đảm bảo không có padding gây lệch */
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    width: 100%;
+}
+/* Responsive cho Mobile: Khi lên điện thoại thì lại đưa về giữa cho cân */
+/* Responsive cho Mobile: Đưa chữ lên trên, ảnh xuống dưới và căn giữa toàn bộ */
+@media (max-width: 768px) {
+    .banner-content-wrapper {
+        justify-content: center;
+        padding-right: 0;
+        align-items: center; 
+    }
+    
+    .container-flex {
+        /* Dùng column-reverse để lật ngược thứ tự: Chữ lên trên, Ảnh xuống dưới */
+        flex-direction: column-reverse; 
+        gap: 40px; /* Tạo khoảng cách thoáng giữa chữ và ảnh giống mẫu */
+        transform: translateY(0); /* Reset lại transform để cụm không bị đẩy lệch */
+        width: 100%;
+       
+    }
+
+    .banner-text {
+        align-items: center; /* Đưa logo ra giữa */
+        text-align: center;  /* Căn giữa chữ */
+        width: 100%;
+    }
+
+    .realme-logo {
+        height: 35px; /* Kích thước logo trên mobile */
+        margin-bottom: 15px; /* Khoảng cách từ logo xuống slogan */
+    }
+
+    .main-slogan {
+        font-size: 24px;
+        font-weight: 600;
+        /* Chữ trong ảnh mẫu là viết hoa chữ cái đầu, không phải IN HOA TOÀN BỘ và không giãn chữ */
+        letter-spacing: 0; 
+        text-transform: none; 
+    }
+
+    .banner-visual {
+        width: 100%;
+        display: flex;
+        justify-content: center; /* Đảm bảo ảnh tai nghe nằm chính giữa cột */
+    }
+
+    .banner-visual img {
+        max-width: 85%; /* Ép ảnh tự co giãn theo chiều ngang màn hình, không bị tràn */
+        height: auto;
+        display: block;
+    }
+}
+/* LEFT */
+.floating-items {
+    position: relative;
+    width: 50%;
+    height: 100%;
+    margin-left: 100px;
+}
+
+.floating-items .item {
+    position: absolute;
+    pointer-events: none;
+}
+
+.floating-items .item img {
+    width: 100%;
+    animation: float 6s ease-in-out infinite;
+    filter: drop-shadow(0 15px 25px rgba(0,0,0,0.4));
+}
+
+/* ITEMS */
+.item-case {
+    width: 260px;
+    top: 50%;
+    left: 55%;
+    transform: translate(-50%, -50%);
+}
+
+.item-right {
+    width: 110px;
+    top: 40%;
+    left: 80%;
+    transform: translate(-50%, -50%);
+}
+
+.item-left {
+    width: 90px;
+    top: 30%;
+    left: 58%;
+    transform: translate(-50%, -50%);
+}
+
+/* TEXT */
+.banner-content {
+    width: 50%;
+    color: #fff;
+}
+
+.banner-content h1 {
+    font-size: 34px;
+}
+
+.banner-content p {
+    font-size: 22px;
+    margin-top: 16px;
+}
+
+/* DOT */
+.swiper-pagination {
+    position: absolute;
+    bottom: 30px;
+    z-index: 999;
+}
+
+/* ANIMATION */
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0); }
+}
+
+
+/* =====================
+   LARGE LAPTOP (<=1440px)
+===================== */
+@media (max-width: 1440px) {
+    .banner-container {
+        padding: 0 70px;
+    }
+
+    .banner-content h1 { font-size: 32px; }
+    .banner-content p { font-size: 20px; }
+}
+
+
+/* =====================
+   LAPTOP (<=1366px)
+===================== */
+@media (max-width: 1366px) {
+    .banner-container {
+        padding: 0 60px;
+    }
+
+    .item-case { width: 230px; }
+    .item-right { width: 95px; }
+    .item-left { width: 75px; }
+}
+
+
+/* =====================
+   SMALL LAPTOP (<=1200px)
+===================== */
+@media (max-width: 1200px) {
+
+    .banner-container {
+        padding: 0 50px;
+    }
+
+    .banner-content h1 { font-size: 28px; }
+    .banner-content p { font-size: 18px; }
+}
+
+
+/* =====================
+   TABLET LANDSCAPE (<=1024px)
+===================== */
+@media (max-width: 1024px) {
+
+    .banner-container {
+        padding: 0 30px;
+    }
+
+    .floating-items {
+        margin-left: 40px;
+    }
+
+    .item-case { width: 190px; }
+    .item-right { width: 80px; }
+    .item-left { width: 65px; }
+
+    .banner-content h1 { font-size: 24px; }
+    .banner-content p { font-size: 16px; }
+}
+
+
+/* =====================
+   TABLET PORTRAIT (<=768px)
+===================== */
+@media (max-width: 768px) {
+
+    .banner-container {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding: 0 20px;
+    }
+
+    .banner-content {
+        width: 100%;
+    }
+
+    .banner-content h1 {
+        font-size: 22px;
+    }
+
+    .banner-content p {
+        font-size: 15px;
+    }
+
+    /* ẨN FLOAT ITEMS */
+    .floating-items {
+        display: none;
+    }
+
+    .swiper-pagination {
+        bottom: 15px;
+    }
+
+    .bg-holder img {
+        object-position: center;
+    }
+
+    .swiper-slide-active .bg-holder img {
+        transform: scale(1.03);
+    }
+}
+
+
+/* =====================
+   SMALL PHONE (<=480px)
+===================== */
+@media (max-width: 480px) {
+
+    .banner-content h1 {
+        font-size: 18px;
+    }
+
+    .banner-content p {
+        font-size: 13px;
+    }
+}
+
+
+/* =====================
+   VERY SMALL PHONE (<=360px)
+===================== */
+@media (max-width: 360px) {
+
+    .banner-content h1 {
+        font-size: 16px;
+    }
+
+    .banner-content p {
+        font-size: 12px;
+    }
+}
+
+
+/* Container chính - Chỉnh về 4 cột */
+/* Container chính - Chỉnh về 4 cột */
+.feature-layout {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 280px; 
+    gap: 10px;
+    background-color: #000;
+}
+
+/* --- HÀNG 1 --- */
+.quick-charge {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+}
+.bass-boost {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+}
+.connectivity {
+    grid-column: 3 / 4;
+    grid-row: 1 / 2;
+}
+.dual-mic {
+    grid-column: 4 / 5;
+    grid-row: span 2; /* Ép nó chiếm đúng 2 hàng từ vị trí bắt đầu */
+    height: 100%;    /* Ép container cao hết cỡ */
+}
+
+/* --- HÀNG 2 & 3 --- */
+.transparency {
+    grid-column: 1 / 2;
+    grid-row: 2 / 4; /* Cao 2 hàng bên trái */
+}
+
+.low-latency {
+    grid-column: 2 / 4; /* Chiếm cột 2 và 3 */
+    grid-row: 2 / 3;    /* Nằm ở hàng 2 */
+}
+
+/* KHẮC PHỤC LỖI TẠI ĐÂY */
+.anc {
+    grid-column: 2 / 4; /* Nằm ngay dưới low-latency, chiếm cột 2 và 3 */
+    grid-row: 3 / 4;    /* Nằm ở hàng cuối (hàng 3) */
+}
+
+.battery {
+    grid-column: 4 / 5; /* Đẩy ô này sang góc phải dưới cùng (dưới ô dual-mic) */
+    grid-row: 3 / 4;    /* Nằm ở hàng cuối (hàng 3) */
+}
+/* Cấu trúc Item để Fit tiêu đề và hình */
+.feature-item {
+    position: relative; /* Để làm gốc cho tiêu đề absolute */
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    
+}
+
+/* Ép ảnh luôn tràn khung */
+.feature-item img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    z-index: 1;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.feature-item:hover img {
+    
+    transform: scale(1.08);
+}
+/* Đưa tiêu đề đè lên ảnh */
+.feature-item .content {
+    position: absolute;
+    top: 20px;   
+    left: 20px;   
+    z-index: 2;  
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: bold;
+    pointer-events: none; 
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5); 
+    max-width: 80%; 
+}
+/* =====================
+   RESPONSIVE CHO MOBILE 
+===================== */
+@media (max-width: 768px) {
+    .feature-layout {
+        /* Ép lưới về đúng 2 cột đều nhau */
+        grid-template-columns: repeat(2, 1fr) !important; 
+        grid-auto-rows: 200px !important; /* Chiều cao mỗi ô */
+    }
+
+    /* Đóng băng tọa độ từng ô bằng !important để giống y hệt ảnh mẫu */
+    
+    /* --- HÀNG 1 --- */
+    .quick-charge {
+        grid-column: 1 / 2 !important;
+        grid-row: 1 / 2 !important;
+    }
+    .transparency {
+        grid-column: 2 / 3 !important;
+        grid-row: 1 / 2 !important;
+    }
+
+    /* --- HÀNG 2 (Ô dài full 2 cột) --- */
+    .bass-boost {
+        grid-column: 1 / 3 !important;
+        grid-row: 2 / 3 !important;
+    }
+
+    /* --- HÀNG 3 --- */
+    .low-latency {
+        grid-column: 1 / 2 !important;
+        grid-row: 3 / 4 !important;
+    }
+    .battery {
+        grid-column: 2 / 3 !important;
+        grid-row: 3 / 4 !important;
+    }
+
+    /* --- HÀNG 4 (Ô dài full 2 cột) --- */
+    .anc {
+        grid-column: 1 / 3 !important;
+        grid-row: 4 / 5 !important;
+    }
+
+    /* --- HÀNG 5 (Hai ô còn lại) --- */
+    .connectivity {
+        grid-column: 1 / 2 !important;
+        grid-row: 5 / 6 !important;
+    }
+    .dual-mic {
+        grid-column: 2 / 3 !important;
+        grid-row: 5 / 6 !important;
+    }
+
+    /* Đảm bảo ảnh bên trong luôn full ô */
+    .feature-item {
+        grid-column: auto;
+        grid-row: auto;
+    }
+}
+
+/* ===== NOISE STORY SECTION ===== */
+.noise-story {
+    position: relative;
+    width: 100%; 
+    /* Tăng chiều cao lên 900px để không gian rộng rãi hơn */
+    height: 900px; 
+    overflow: hidden;
+    background-color: #000;
+    
+    /* Đảm bảo căn giữa các phần tử con */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* 1. Ảnh nằm giữa và tràn rộng */
+.noise-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.noise-bg img {
+    width: auto;
+    /* Không nên để 100% nếu ảnh gốc thấp hơn 900px */
+    height: auto; 
+    max-height: 800px; /* Khống chế theo độ cao thực của file ảnh để không bị vỡ */
+    
+    object-fit: contain;
+    
+    /* Chống nhòe ảnh khi trình duyệt tự động scale */
+    image-rendering: -webkit-optimize-contrast; /* Dành cho Chrome/Safari */
+    image-rendering: crisp-edges;               /* Dành cho Firefox */
+    
+    /* Tăng độ sắc nét bằng filter (dùng cẩn thận) */
+    filter: brightness(1.1) contrast(1.1); 
+}
+
+/* 2. Nội dung chữ: Đẩy lên góc trên bên trái */
+.noise-content {
+    position: absolute; /* Chuyển sang absolute để đặt góc */
+    top: 80px;         /* Cách mép trên 80px */
+    left: 15%;         /* Cách mép trái 15% */
+    z-index: 3;
+   text-align: center !important;
+    max-width: 650px;
+    align-items: center !important;
+    display: block !important;
+}
+
+
+.noise-content h2 {
+    display: block; /* Hiện lại */
+  font-size: 37px; font-weight: 600; margin: 0 0 5px 0; letter-spacing: 0.5px;
+  color:#fff;
+}
+
+
+.noise-content h3{
+     font-size: 37px; font-weight: 500; color: rgba(255, 255, 255, 0.35); margin: 0 0 35px 0;
+}
+.noise-content p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #fff;
+  
+    font-weight: 400;
+    margin: 0 auto !important;
+    /* Loại bỏ margin auto của bản cũ */
+}
+
+.noise-note {
+    position: absolute;
+    bottom: 100px; /* Cách mép dưới banner 40px */
+    left: 15%;    /* Căn lề trái 15% để thẳng hàng với noise-content của bạn */
+    z-index: 4;   /* Nằm trên cả lớp overlay */
+    
+    color: rgba(255, 255, 255, 0.4); /* Màu chữ trắng mờ (low priority) */
+    font-size: 16px;
+    font-weight: 400;
+    font-family: Open Sans", sans-serif";
+    pointer-events: none;
+}
+
+
+/* ==================================
+   4. Responsive cho Mobile 
+   (Chữ TRÊN, Ảnh DƯỚI, Căn TRÁI)
+===================================== */
+@media (max-width: 768px) {
+ .noise-story {
+        height: auto;
+        padding: 60px 20px 40px 20px;
+        background-color: #000;
+        
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start; 
+        /* 🔥 Đổi sang flex-start để các khối con dạt sang trái */
+        align-items: flex-start; 
+        text-align: left;
+    }
+
+    /* === KHỐI CHỮ (BỐ TRÍ LÊN ĐẦU) === */
+.noise-content {
+        position: relative !important; 
+        inset: auto !important; 
+        top: 0 !important;
+        left: 0 !important;
+        transform: none !important;
+        
+        width: 100%;
+        max-width: 100%; 
+        
+        display: flex !important;
+        flex-direction: column;
+        /* 🔥 Căn trái cho các thẻ h2, h3, p bên trong khối flex */
+        align-items: flex-start; 
+        text-align: left !important;
+        
+        margin-bottom: 40px; 
+        order: -1; 
+    }
+
+    /* Thu nhỏ font chữ cho vừa màn hình điện thoại */
+    .noise-content h2 { 
+        font-size: 27px;
+        width: 100%;
+        color: #fff;
+        margin-bottom: 5px;
+        text-align: left;
+    }
+    
+    .noise-content h3 { 
+        font-size: 27px; 
+        width: 100%;
+        margin-bottom: 25px;
+        color: rgba(255, 255, 255, 0.4); /* Màu mờ nhẹ đúng mẫu */
+        text-align: left;
+    }
+    
+ .noise-content p { 
+        font-size: 14px; 
+        color: #fff;
+        line-height: 1.6;
+        
+        /* 🔥 GIẢI PHÁP QUYẾT ĐỊNH TẠI ĐÂY 🔥 */
+        text-align: left !important;      /* Căn chữ bên trong qua trái */
+        margin-left: 0 !important;        /* Ép sát lề trái */
+        margin-right: auto !important;    /* Đẩy toàn bộ khoảng trống thừa qua phải */
+        
+        max-width: 300px;                 /* Giới hạn độ rộng để xuống dòng đẹp */
+        width: 100%;
+    }
+
+    /* === KHỐI ẢNH (BỐ TRÍ Ở GIỮA) === */
+    .noise-bg {
+        position: relative; /* Hủy absolute từ desktop */
+        inset: auto; /* Reset desktop values */
+        width: 100%;
+        height: auto;
+        margin-top: 0; /* Reset desktop values */
+        margin-bottom: 40px; /* Đẩy khối ghi chú xuống dưới một chút */
+        
+        /* Ảnh sẽ ở order 0 mặc định, nên nó nằm sau chữ (order -1) */
+    }
+
+    .noise-bg img {
+        width: 100%;
+        max-height: 350px; /* Giữ ảnh không bị phóng quá to */
+        object-fit: contain;
+    }
+
+    /* === GHI CHÚ (BỐ TRÍ XUỐNG CUỐI) === */
+  .noise-note {
+        /* Hủy absolute desktop */
+        position: relative;
+        inset: auto;
+        left: 0 !important; /* Reset 15% desktop */
+        width: 100%;
+        text-align: center;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.3);
+        order: 1;
+        margin-top: 20px;
+    }
+}
+/* ===== transparency STORY SECTION ===== */
+.transparency-story {
+    position: relative;
+    width: 100%; 
+    /* Dùng min-height kết hợp height */
+    min-height: 850px; /* Ép nó phải cao ít nhất chừng này */
+    min-height: 100vh;
+height: auto;
+height: auto; /* Vẫn giữ 100vh nếu màn hình to hơn 850px */
+    overflow: hidden;
+    background-color: #111;
+}
+
+/* Background Image */
+.transparency-bg {
+    position: absolute;
+    inset: 0;
+}
+
+.transparency-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: bottom center; /* Neo ảnh sát mép dưới để luôn thấy tai nghe */
+}
+
+/* Lớp phủ mờ */
+.transparency-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.2); 
+}
+
+/* Khối nội dung */
+.transparency-content {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; 
+    
+    /* Cố định 100px ở màn hình to */
+    padding-top: 100px; 
+    padding-left: 20%; 
+    
+    color: #fff;
+    z-index: 3;
+}
+
+/* Typography (Định dạng chữ giống bản gốc) */
+.transparency-content h2 {
+    font-size: 37px; 
+    font-weight: 600;
+    margin: 0 0 5px 0;
+    letter-spacing: 0.5px;
+}
+
+.transparency-content h3 {
+    font-size: 37px; 
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.35); 
+    margin: 0 0 35px 0;
+}
+.transparency-content p {
+    font-size: 16px; 
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 580px; 
+    margin: 0;
+}
+
+/* Responsive cho thiết bị di động (Tablet & Điện thoại) */
+@media (max-width: 768px) {
+    .transparency-story {
+        position: relative !important;
+        width: 100% !important;
+        height: 85vh !important; 
+        min-height: 550px !important;
+        
+        /* 🔥 1. MÀU NỀN "ĂN GIAN" 🔥 */
+        /* Đây là mã màu nâu/xám đậm hút từ chính phần trên của bức ảnh gốc */
+      background-color: #3a322c !important;
+        
+        overflow: hidden !important;
+        padding: 0 !important;
+        display: block !important;
+    }
+
+    .transparency-bg {
+        position: absolute !important;
+        inset: 0 !important;
+        z-index: 1 !important;
+    }
+
+   
+
+    .transparency-bg img {
+        position: absolute !important;
+        bottom: 0 !important; 
+        left: 0 !important;
+        width: 100% !important;
+        height: 65% !important; 
+        
+        /* 🔥 BỎ FILTER SÁNG ĐỂ MÀU ẢNH KHỚP VỚI MÀU NỀN 🔥 */
+        filter: none !important; 
+        
+        object-fit: cover !important; 
+        object-position: 70% bottom !important; 
+        display: block !important;
+        max-width: none !important;
+    }
+
+    .transparency-overlay {
+        position: absolute !important;
+        inset: 0 !important;
+        z-index: 10 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important; /* Đẩy lên theo trục dọc */
+        align-items: flex-start !important;    /* Căn trái theo trục ngang */
+        align-content: flex-start !important;  /* Bổ sung để ép dòng đầu lên đỉnh */
+        
+      padding: 40px 25px 20px 25px !important; 
+        box-sizing: border-box !important;
+        
+        background: linear-gradient(to bottom, #3a322c 0%, #3a322c 34%, rgba(58, 50, 44, 0.8) 35%, rgba(58, 50, 44, 0) 40%) !important;
+    }
+
+    /* Giữ nguyên phần nội dung text dạt trái */
+    .transparency-content {
+        width: 100% !important;
+        height: auto !important; /* 🔥 ÉP CHIỀU CAO TỰ ĐỘNG (Không chiếm hết 100%) */
+        text-align: left !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: flex-start !important; /* 🔥 Thêm dòng này */
+        margin: 0 !important; /* Xóa mọi margin ngoài */
+        padding: 0 !important; /* Xóa mọi padding trong */
+    }
+
+    .transparency-content h2 { font-size: 28px !important; color: #fff !important; margin: 0 0 5px 0 !important; }
+    .transparency-content h3 { font-size: 20px !important; color: rgba(255, 255, 255, 0.4) !important; margin: 0 0 15px 0 !important; }
+    .transparency-content p { 
+        font-size: 16px !important; 
+        line-height: 1.6 !important; 
+        color: rgba(255, 255, 255, 0.8) !important;
+        max-width: 400px !important; 
+        margin: 0 !important;
+        text-align: left !important;
+    }
+}
+
+/* ===== CHIP STORY SECTION ===== */
+.chip-story {
+    position: relative;
+    width: 100%; 
+    min-height: 100vh;
+height: auto;
+height: auto; /* Hoặc 80vh tùy bạn muốn cao bao nhiêu */
+    min-height: 600px;
+    overflow: hidden;
+    background-color: #111;
+}
+
+/* Background */
+.chip-bg {
+    position: absolute;
+    inset: 0;
+}
+
+.chip-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center; /* Tùy chỉnh vị trí ảnh nền nếu cần */
+    filter: brightness(1.2) contrast(1.1); /* Tăng 20% độ sáng và 10% độ tương phản */
+    transition: filter 0.5s ease;
+}
+
+/* Overlay làm mờ nền */
+.chip-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.2); 
+}
+
+/* Nội dung chữ */
+.chip-content {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Hoặc 'center' nếu muốn chữ nằm giữa */
+    padding-top: 100px; 
+    padding-left: 20%; 
+    color: #fff;
+    z-index: 3;
+}
+
+/* Định dạng Typography (Kế thừa từ các phần trên) */
+.chip-content h2 { font-size: 37px; font-weight: 600; margin: 0 0 5px 0; letter-spacing: 0.5px; }
+.chip-content h3 {
+    font-size: 37px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.4);
+    margin: 0 0 35px 0;
+    /* Thêm các dòng dưới đây */
+    max-width: 500px; /* Điều chỉnh con số này để chữ ngắt dòng theo ý muốn */
+    line-height: 1.2;  /* Giúp các dòng chữ không quá sát nhau khi xuống dòng */
+}
+.chip-content p {
+    font-size: 15px;
+    line-height: 1.6; /* Tăng nhẹ từ 1.6 lên 1.8 để text thoáng hơn */
+    color: rgba(255, 255, 255, 1); /* Giảm nhẹ độ sáng để phân cấp rõ với h2 */
+    
+    max-width: 520px; /* Bóp hẹp chiều rộng một chút (từ 580px xuống 520px) */
+    margin: 0;
+    
+    /* Tránh ngắt chữ lẻ loi (orphans) và giúp văn bản dàn đều */
+    text-align: justify; 
+    hyphens: auto; /* Tự động gạch nối nếu từ quá dài (tùy trình duyệt) */
+}
+/* ==================
+
+=======================
+  /* =========================================
+   RESPONSIVE MOBILE CHO CHIP STORY (Phiên bản to như ảnh phải)
+   ========================================= */
+/* =========================================
+   RESPONSIVE MOBILE CHO CHIP STORY (Fix chuẩn)
+   ========================================= */
+@media (max-width: 768px) {
+    /* 1. SECTION TỔNG: Thiết lập flex-column và căn giữa trục ngang */
+    .chip-story {
+        min-height: 100vh;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important; /* 🔥 Đưa tất cả khối con vào giữa */
+        justify-content: flex-start !important;
+        background-color: #000;
+        overflow: hidden;
+    }
+
+    /* 2. KHỐI CHỮ: Chuyển sang căn giữa văn bản */
+    .chip-content {
+        order: 1;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 60px 20px 30px 20px !important;
+        box-sizing: border-box !important;
+        
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important; /* Căn khối con của chữ ra giữa */
+        text-align: center !important;  /* Căn chữ ra giữa */
+    }
+
+    .chip-content h2 { font-size: 27px !important; margin-bottom: 10px; }
+    .chip-content h3 { font-size: 27px !important; margin-bottom: 15px; color: rgba(255, 255, 255, 0.4); }
+    .chip-content p { 
+        font-size: 16px !important; 
+        max-width: 380px !important; /* Giới hạn độ rộng để chữ ngắt dòng đẹp */
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    /* 3. KHỐI ẢNH: Reset hoàn toàn để không dính lề */
+    .chip-bg {
+        order: 2;
+        position: relative !important;
+        width: 100% !important; /* 🔥 Bắt buộc 100% để dóng theo màn hình */
+        height: 50vh !important;
+        display: flex !important;
+        justify-content: center !important; /* Căn giữa ảnh theo chiều ngang */
+        align-items: center !important;     /* Căn giữa ảnh theo chiều dọc */
+        overflow: visible !important;
+        inset: auto !important; /* Hủy absolute của desktop */
+        margin: 0 !important;
+    }
+
+.chip-bg img {
+    position: relative !important; 
+    width: 100% !important; 
+    height: 100% !important;
+    max-width: none !important; 
+    
+    /* 🔥 SỬA TẠI ĐÂY 🔥 */
+    object-fit: cover !important; 
+    /* Tăng từ 70% lên khoảng 85% hoặc 90% để kéo con chip từ bên phải vào giữa */
+    object-position: 85% center !important; 
+    
+    /* Có thể tăng scale nhẹ nếu con chip vẫn trông hơi bé trên mobile */
+    transform: scale(1.1) !important; 
+    
+    transform-origin: center;
+    inset: auto !important;
+}
+
+    .chip-overlay { display: none !important; }
+}
+    /* ===== anc STORY SECTION ===== */ 
+.anc-story {
+    position: relative;
+    width: 100%; 
+    /* Dùng min-height kết hợp height */
+    min-height: 850px; /* Ép nó phải cao ít nhất chừng này */
+    min-height: 100vh;
+height: auto;
+height: auto; /* Vẫn giữ 100vh nếu màn hình to hơn 850px */
+    overflow: hidden;
+    background-color: #111;
+}
+
+/* Background Image */
+.anc-bg {
+    position: absolute;
+    inset: 0;
+}
+
+.anc-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: bottom center;
+    
+    /* TĂNG ĐỘ SÁNG TẠI ĐÂY */
+    /* brightness(1.2): tăng 20% độ sáng */
+    /* contrast(1.1): tăng 10% độ tương phản để ảnh không bị bạc màu */
+    filter: brightness(1.2) contrast(1.1);
+    
+    /* Giúp ảnh hiển thị mượt mà hơn trên một số trình duyệt */
+    will-change: filter;
+}
+
+/* Lớp phủ mờ */
+.anc-overlay {
+    position: absolute;
+    inset: 0;
+    /* Thay rgba(0, 0, 0, 0.2) thành transparent */
+    background: transparent; 
+    pointer-events: none;
+}
+
+/* Khối nội dung */
+/* Khối nội dung */
+/* Khối nội dung */
+.anc-content {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    
+    /* 1. ĐỔI THÀNH FLEX-START ĐỂ NEO CHỮ LÊN TRÊN CÙNG */
+    justify-content: flex-start; 
+    align-items: center; 
+    
+    /* 2. CĂN GIỮA CHỮ */
+    text-align: center;
+    
+    /* 3. DÙNG PADDING-TOP ĐỂ CĂN KHOẢNG CÁCH TỪ TRÊN XUỐNG */
+    padding-top: 90px; /* BẠN TĂNG/GIẢM SỐ NÀY ĐỂ CHỮ LÊN CAO HAY XUỐNG THẤP NHÉ */
+    padding-left: 5%; 
+    padding-right: 5%;
+    
+    color: #fff;
+    z-index: 3;
+}
+
+/* Các phần Typography giữ nguyên... */
+.anc-content h2 {
+    font-size: 37px; 
+    font-weight: 600;
+    margin: 0 0 5px 0;
+    letter-spacing: 0.5px;
+}
+
+.anc-content h3 {
+    font-size: 37px; 
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.35); 
+    margin: 0 0 35px 0;
+}
+.anc-content p {
+    font-size: 16px; 
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 580px; 
+    margin: 0;
+}
+
+/* Responsive: Xóa bỏ các dòng chỉnh padding-left/top cũ */
+@media (max-width: 768px) {
+    /* 1. ÉP SECTION CHA LUÔN FULL MÀN HÌNH */
+    .anc-story {
+        display: block !important; /* Đổi từ flex về block để dễ quản lý lớp đè */
+        position: relative !important;
+        width: 100% !important;
+        height: 70vh !important; /* ÉP ẢNH FIT HẾT CHIỀU CAO MÀN HÌNH */
+        min-height: 600px !important; /* Tránh bị quá lùn trên máy nhỏ */
+        background-color: #000 !important;
+        overflow: hidden;
+    }
+
+    /* 2. KHỐI CHỮ: Nằm đè lên trên (Overlay) */
+  .anc-content {
+        position: absolute !important;
+        z-index: 10 !important;
+        inset: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        
+        /* Căn giữa toàn bộ nội dung trong khối flex */
+        justify-content: flex-start !important; /* Đẩy cụm chữ lên phía trên */
+        align-items: center !important;        /* Căn giữa theo trục ngang */
+        text-align: center !important;         /* Căn giữa các dòng chữ */
+        
+        padding: 70px 25px 30px !important; 
+        box-sizing: border-box !important;
+        
+        /* Gradient hòa trộn màu nền */
+        background: linear-gradient(to bottom, 
+            #3a322c 0%, 
+            #3a322c 30%, 
+            rgba(58, 50, 44, 0.8) 45%, 
+            rgba(58, 50, 44, 0) 60%) !important;
+    }
+
+    /* 3. KHỐI ẢNH: NẰM DƯỚI CÙNG VÀ FIT TOÀN BỘ */
+    .anc-bg {
+        position: absolute !important;
+        inset: 0 !important;
+        z-index: 1 !important;
+        background-color: #3a322c !important; /* Đảm bảo nền đồng nhất với khối transparency */
+    }
+
+ .anc-bg img {
+        position: absolute !important;
+        bottom: 0 !important; /* Neo chặt ảnh xuống đáy */
+        left: 0 !important;
+        width: 100% !important;
+        
+        /* 🔥 CHIỀU KHÓA: Thu nhỏ ảnh bằng cách giới hạn chiều cao */
+        /* Giống Transparency bạn đang để 65%, ảnh sẽ zoom out ra để thấy rõ mặt */
+        height: 65% !important; 
+        
+        object-fit: cover !important; 
+        
+        /* 🔥 VỊ TRÍ: 70% giúp đẩy mặt nhân vật sang phải giống khối kia */
+        object-position: 40% bottom !important; 
+        
+        filter: none !important; /* Bỏ filter để màu sắc tự nhiên, khớp nền */
+        display: block !important;
+        max-width: none !important;
+    }
+
+    /* Giữ nguyên font chữ đã chỉnh của bạn */
+   .anc-content h2, 
+    .anc-content h3, 
+    .anc-content p {
+        text-align: left !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        width: 100% !important; /* Đảm bảo chiếm hết chiều ngang để text-align có tác dụng */
+
+    .anc-overlay { display: none !important; }
+}
+.anc-content h2 { 
+        font-size: 27px !important; 
+        line-height: 1.2 !important; 
+        color: #fff !important; 
+        margin-bottom: 5px !important;
+        width: 100% !important;
+        text-align: center !important; /* Căn giữa */
+    }
+
+    .anc-content h3 { 
+        font-size: 27px !important; 
+        color: rgba(255, 255, 255, 0.4) !important; 
+        margin-bottom: 15px !important;
+        width: 100% !important;
+        text-align: center !important; /* Căn giữa */
+    }
+
+    .anc-content p { 
+        font-size: 14px !important; 
+        line-height: 1.6 !important; 
+        color: rgba(255, 255, 255, 0.8) !important;
+       
+        margin: 0 auto !important;     /* Căn giữa khối p */
+        text-align: center !important; /* Căn giữa chữ */
+    }
+}
+/* ===== GRID THÔNG SỐ (NHÃN VÀ GIÁ TRỊ) ===== */
+/* ===== BATTERY STORY SECTION ===== */
+/* ===== BATTERY SECTION ===== */
+
+.section-battery {
+    position: relative;
+    min-height: 100vh; /* Sửa lại cho đúng cú pháp */
+    padding: 100px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Bây giờ sẽ hoạt động vì container đã cao bằng 100% màn hình */
+    text-align: center;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* Background */
+.battery-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+}
+
+
+.battery-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Tăng 20% độ sáng và 10% độ tương phản để ảnh trong trẻo hơn */
+    filter: brightness(1.2) contrast(1.1);
+}
+
+.battery-overlay {
+    position: absolute;
+    inset: 0;
+    /* Đổi từ rgba(0,0,0,0.2) thành transparent */
+    background: transparent !important; 
+    z-index: -1;
+}
+
+/* Content */
+.battery-content {
+    max-width: 900px;
+    margin: 0 auto;
+    margin-top: 40px;
+}
+
+.battery-title {
+    font-size: 37px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.battery-subtitle {
+    font-size: 37px;
+    margin: 10px 0 20px;
+    font-weight: 500;
+}
+
+.battery-desc {
+    font-size: 15px;
+    max-width: 700px;
+    margin: 0 auto;
+    opacity: 0.85;
+    line-height: 1.6;
+}
+
+/* Feature List */
+.battery-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    margin-bottom: 50px;
+
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: center;
+    gap: 80px;
+}
+
+/* Item */
+.battery-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Icon */
+.battery-icon {
+    width: 46px;
+    height: 46px;
+ 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.battery-icon img {
+    width: 60%;
+    height: 60%;
+    object-fit: contain;
+}
+
+/* Text */
+.battery-text .value {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.battery-text .label {
+    font-size: 16px;
+    margin: 2px 0 0;
+    opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    /* 1. KHUNG TỔNG THỂ */
+    .section-battery {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important; /* Đẩy cụm chữ lên top, cụm thông số xuống bottom */
+        
+        height: 100vh !important; /* Ép full màn hình điện thoại */
+        min-height: 600px !important;
+        
+        padding: 60px 25px 40px 25px !important;
+        position: relative !important;
+        background-color: #000 !important;
+        overflow: hidden;
+    }
+
+    /* 2. ẢNH NỀN (Lớp dưới cùng) */
+    .battery-bg {
+        position: absolute !important; /* Quan trọng: Để ảnh làm nền bên dưới chữ */
+        inset: 0 !important;
+        z-index: 1 !important;
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .battery-bg img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important; /* Phủ kín màn hình */
+        
+        /* 🔥 CĂN CHỈNH TÂM ẢNH: 
+           Chỉnh 60% - 70% để "đẩy" hộp sạc tai nghe vào vùng trống giữa chữ và thông số */
+        object-position: center 65% !important; 
+        
+        filter: brightness(1.1) contrast(1.1) !important;
+        display: block !important;
+    }
+
+    /* 3. CỤM CHỮ TIÊU ĐỀ (Lớp trên) */
+    .battery-content {
+        position: relative !important;
+        z-index: 10 !important;
+        text-align: left !important;
+        width: 100% !important;
+        margin-top: 0 !important;
+    }
+
+    .battery-title {
+        font-size: 27px !important;
+        font-weight: 700 !important;
+        line-height: 1.2 !important;
+        margin-bottom: 5px !important;
+        color: #fff !important;
+    }
+
+    .battery-subtitle {
+        font-size: 27px !important;
+        color: rgba(255, 255, 255, 0.4) !important;
+        margin: 0 0 15px 0 !important;
+    }
+
+    .battery-desc {
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+        max-width: 100% !important;
+        opacity: 0.9 !important;
+        color: #fff !important;
+    }
+
+    /* 4. GRID THÔNG SỐ (Lớp trên - Đáy màn hình) */
+   .battery-features {
+        position: relative !important;
+        z-index: 10 !important;
+        display: grid !important;
+        
+        /* 1. Chia 2 cột đều nhau */
+        grid-template-columns: 1fr 1fr !important; 
+        
+        /* 2. 🔥 QUAN TRỌNG: Căn giữa toàn bộ các ô Grid so với container cha */
+        justify-items: center !important; 
+        align-content: center !important;
+
+        gap: 20px 10px !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 auto 10px auto !important; /* Căn giữa lề ngoài */
+    }
+
+    .battery-item {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 10px !important;
+    }
+
+    .battery-icon {
+        width: 28px !important;
+        height: 28px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .battery-text .value {
+        font-size: 15px !important;
+        font-weight: 700 !important;
+        color: #fff !important;
+        margin: 0 !important;
+    }
+
+    .battery-text .label {
+        font-size: 11px !important;
+        color: rgba(255, 255, 255, 0.6) !important;
+        margin: 0 !important;
+    }
+    
+    .battery-overlay { display: none !important; }
+}
+
+.low-latency-story {
+    position: relative;
+    width: 100%; 
+    /* Dùng min-height kết hợp height */
+    min-height: 850px; /* Ép nó phải cao ít nhất chừng này */
+    min-height: 100vh;
+height: auto;
+height: auto; /* Vẫn giữ 100vh nếu màn hình to hơn 850px */
+    overflow: hidden;
+    background-color: #111;
+}
+
+/* Background Image */
+.low-latency-bg {
+    position: absolute;
+    
+    inset: 0;
+}
+
+.low-latency-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: bottom center;
+    
+    /* Tăng 20% độ sáng và thêm độ tương phản để ảnh sắc nét hơn */
+    filter: brightness(1.2) contrast(1.1);
+    
+    /* Đảm bảo hiển thị mượt mà */
+    will-change: filter;
+}
+
+/* Lớp phủ mờ */
+.low-latency-overlay {
+    position: absolute;
+    inset: 0;
+    /* Loại bỏ màu đen rgba(0,0,0,0.2) */
+    background: transparent !important; 
+    pointer-events: none;
+}
+
+/* Khối nội dung */
+/* Khối nội dung */
+/* Khối nội dung */
+.low-latency-content {
+    position: relative;
+    /* 🔥 Thay đổi quan trọng: Không cho khối chữ chiếm hết 100% chiều cao */
+    height: auto !important; 
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    text-align: left;
+
+    padding-top: 20px; /* Đẩy chữ xuống một chút từ đỉnh */
+    padding-left: 20%; 
+    
+    /* 🔥 TẠO KHOẢNG CÁCH RỘNG: Con số này sẽ tạo ra "vực thẳm" đen giữa chữ và ảnh */
+    
+
+    color: #fff;
+    z-index: 3;
+}
+
+/* Các phần Typography giữ nguyên... */
+.low-latency-content h2 {
+    font-size: 37px; 
+    font-weight: 600;
+    margin: 0 0 5px 0;
+    letter-spacing: 0.5px;
+}
+
+.low-latency-content h3 {
+    font-size: 37px; 
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.4); 
+    margin: 0 0 35px 0;
+}
+.low-latency-content p {
+    font-size: 16px; 
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 580px; 
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+   .low-latency-story {
+        display: flex !important;
+        flex-direction: column !important;
+        /* 🔥 CHỈNH: Đổi từ center sang flex-start để các khối dạt trái */
+        align-items: flex-start !important; 
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 60px 0 20px 0 !important;
+        background-color: #000;
+        overflow: hidden; 
+    }
+
+    /* 1. KHỐI CHỮ - CĂN TRÁI & GỌN */
+   .low-latency-content {
+        order: 1 !important;
+        width: 100% !important;
+        padding: 0 30px !important; 
+        margin-bottom: 25px !important; 
+        
+        /* 🔥 CHỈNH: Đưa text về bên trái */
+        text-align: left !important;
+        align-items: flex-start !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    /* Bóp max-width để chữ xuống dòng gọn y như ảnh mẫu */
+   .low-latency-content h2 { 
+        font-size: 28px !important; 
+       
+        margin-left: 0 !important;   /* 🔥 Reset margin */
+        margin-right: auto !important;
+    }
+    
+    .low-latency-content h3 { 
+        font-size: 20px !important; 
+        margin-bottom: 15px !important; 
+        width: 100% !important;
+        text-align: left !important;
+         color: rgba(255, 255, 255, 0.4);  /* 🔥 Đảm bảo h3 dạt trái */
+    }
+    
+    .low-latency-content p { 
+        font-size: 14px !important; 
+        line-height: 1.6 !important;
+        /* 🔥 CHỈNH: Reset margin auto của bản cũ để text bám lề trái */
+        margin-left: 0 !important;
+        margin-right: auto !important;
+        text-align: left !important;
+       max-width: 320px !important;
+    }
+
+    /* 2. KHỐI ẢNH - PHÓNG ĐẠI */
+    .low-latency-bg {
+        order: 2 !important;
+        position: relative !important;
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        overflow: visible !important;
+    }
+
+    .low-latency-bg img {
+        /* 🔥 ÉP RỘNG TRÀN VIỀN */
+        width: 140% !important; 
+        max-width: none !important;
+        
+        /* 🔥 PHÓNG TO & KÉO LÊN
+           Scale(1.4): To bùng nổ.
+           translateY(-50px): Kéo ảnh nhảy lên trên đè nhẹ vào vùng chữ cho khít. */
+        transform: scale(1.4) translateY(-50px) !important;
+        
+        height: auto !important;
+        object-fit: contain !important;
+        display: block;
+        margin: 0 auto !important;
+        
+        /* Chống răng cưa khi scale */
+        will-change: transform;
+    }
+
+    .low-latency-overlay { display: none !important; }
+
+}
+
+
+/* ===== BLUETOOTH SECTION ===== */
+
+
+
+/* ===== BLUETOOTH SECTION (Chuẩn hóa xếp lớp) ===== */
+
+.bluetooth-story {
+    position: relative;
+    width: 100%;
+    min-height: 600px; 
+    min-height: 100vh;
+height: auto;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: #0c0c0c; /* Màu nền tối sâu hơn để làm nổi bật hiệu ứng */
+}
+
+/* --- KHỐI CHỨA HIỆU ỨNG & TAI NGHE (Đã sửa lại) --- */
+.bluetooth-bg {
+    position: absolute;
+    top: 50%;
+    right: 15%; 
+    transform: translateY(-50%); 
+    
+    /* Thiết lập khung hình vuông để làm chuẩn tâm */
+    width: 400px; 
+    height: 400px; 
+    z-index: 1;
+}
+/* Style chung cho các cụm bên trong để luôn căn giữa tuyệt đối */
+.decor-container,
+.earbuds-container,
+.circle-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* Sử dụng Flexbox để mọi thứ luôn căn giữa tuyệt đối */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* === 1. TAI NGHE CHÍNH (Xếp lớp cao nhất) === */
+.earbuds-container { z-index: 5; }
+.earbuds-container img {
+    /* ÉP KÍCH THƯỚC: Tai nghe và vòng cam phải có width bằng nhau hoặc gần bằng nhau */
+   width: 180px;/* Chỉnh số này: tăng lên để gần hơn, giảm xuống để xa hơn */
+    height: auto;
+    animation: earbudsFloat 6s ease-in-out infinite;
+}
+/* === 2. HIỆU ỨNG SÓNG LAN TỎA (Wave Effect) === */
+.decor-container {
+    z-index: 2; /* Nằm dưới tai nghe */
+    opacity: 1;/* Làm mờ tổng thể cụm sóng */
+}
+
+.decor-item {
+    position: absolute;
+    width: 250px; /* Cho vòng sóng bắt đầu to hơn một chút */
+    height: 250px;
+    opacity: 0;
+    animation: waveEffect 3s linear infinite;
+}
+
+/* Tạo độ trễ animation-delay để các lớp sóng xuất hiện lần lượt (đuổi nhau) */
+.decor-item:nth-child(2) {
+    animation-delay: 1s; /* Chạy trễ 1s so với cái thứ nhất */
+}
+
+.decor-item:nth-child(3) {
+    animation-delay: 2s; /* Chạy trễ 2s so với cái thứ nhất */
+}
+
+/* === 3. HIỆU ỨNG VÒNG TRÒN XOAY (Circle Rotate) === */
+/* === 2. VÒNG XOAY CAM ( Circle) === */
+.circle-container { z-index: 1; }
+.circle-container img {
+    /* ÉP KÍCH THƯỚC: Vòng cam phải có width bằng hoặc lớn hơn tai nghe một chút */
+ width: 320px; /* Chỉnh số này: lớn hơn earbuds-container một chút để bao quanh */
+  height: 320px;
+    object-fit: contain;
+    
+    /* Áp dụng Animation xoay */
+    animation: circleRotate 5s linear infinite;
+}
+
+/* === KẾT THÚC CSS PHẦN HIỆU ỨNG === */
+
+/* (Giữ nguyên phần .bluetooth-overlay, .bluetooth-content và Typography cũ của bạn) */
+.bluetooth-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.1); 
+}
+
+.bluetooth-content {
+    position: relative;
+    min-height: 100vh;
+height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding-left: 15%; 
+    color: #fff;
+    z-index: 10; /* Đảm bảo chữ luôn nằm trên cùng của section */
+}
+
+.bluetooth-content h2 { font-size: 28px; font-weight: 600; margin: 0 0 5px 0; letter-spacing: 0.5px; }
+.bluetooth-content h3 { font-size: 20px; font-weight: 500; color: rgba(255, 255, 255, 0.35); margin: 0 0 35px 0; }
+.bluetooth-content p { font-size: 16px; line-height: 1.6; color: rgba(255, 255, 255, 0.9); max-width: 580px; margin: 0; }
+
+@media (max-width: 768px) {
+   .bluetooth-story {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important; 
+        justify-content: flex-start !important;
+        height: auto !important;
+        min-height: auto !important; /* Hủy 100vh để không bị dư khoảng trắng dọc */
+        padding: 60px 25px !important; 
+        background-color: #0c0c0c;
+        overflow: hidden;
+    }
+
+    /* 1. KHỐI CHỮ - CĂN GIỮA */
+   .bluetooth-content {
+        order: 1 !important;
+        position: relative !important;
+        width: 100% !important;
+        min-height: auto !important; /* Quan trọng: Hủy chiều cao 100vh của desktop */
+        margin-bottom: 30px !important; /* Khoảng cách vừa phải xuống khối ảnh */
+        padding: 0 !important;
+        z-index: 10;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        text-align: left !important;
+    }
+.bluetooth-content h2, 
+    .bluetooth-content h3, 
+    .bluetooth-content p {
+        text-align: left !important;
+        margin-left: 0 !important;
+        margin-right: auto !important;
+        width: 100% !important;
+    }
+       .bluetooth-content h2 { font-size: 27px !important; margin-bottom: 10px !important; }
+    .bluetooth-content h3 { font-size: 27px !important; margin-bottom: 20px !important
+    }
+    .bluetooth-content p {
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+        color: rgba(255, 255, 255, 0.8) !important;
+        max-width: 350px !important; /* Giới hạn độ rộng để text rớt dòng đẹp */
+    }
+
+    /* 2. KHỐI ẢNH - CĂN GIỮA TUYỆT ĐỐI */
+    .bluetooth-bg {
+        order: 2 !important;
+        position: relative !important;
+        top: 0 !important;
+        right: 0 !important;
+        left: 0 !important;
+        margin: 0 !important; /* Xóa margin auto */
+        width: 100% !important;
+        height: 320px !important; /* Khống chế chiều cao khối ảnh cố định */
+        display: flex !important;
+        justify-content: center !important; /* Giữ tai nghe ở giữa màn hình (hoặc flex-start nếu muốn dạt trái) */
+        align-items: center !important;
+        transform: none !important; 
+    }
+
+    /* Đảm bảo các lớp hiệu ứng đồng tâm */
+   .earbuds-container, 
+    .circle-container, 
+    .decor-container {
+        position: absolute !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    /* Chỉnh kích thước cho gọn trên Mobile */
+    .earbuds-container img { 
+        width: 150px !important; /* Giảm nhẹ để vừa màn hình nhỏ */
+    } 
+    .circle-container img { 
+        width: 260px !important; 
+    }
+    .decor-item {
+        width: 240px !important;
+        height: 240px !important;
+    }
+}
+
+
+
+/* =========================================
+   ===== DEFINING CSS ANIMATIONS (Keyframes) =====
+   ========================================= */
+
+/* 1. Animation cho hiệu ứng Sóng lan tỏa: To dần và mờ đi */
+/* Nếu bạn vẫn muốn dùng translate cho waveEffect, hãy đảm bảo decor-item có position: absolute */
+/* Cập nhật lại Keyframe Sóng để tỏa rộng hơn mà không bị tai nghe che */
+@keyframes waveEffect {
+    0% {
+        transform: scale(0.7); /* Bắt đầu từ gần mép tai nghe */
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(2.5); /* Tỏa ra thật rộng, vượt qua cả vòng cam */
+        opacity: 0;
+    }
+}
+
+@keyframes circleRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes earbudsFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+
+.transmit-story {
+    position: relative;
+    width: 100%; 
+    /* Dùng min-height kết hợp height */
+    min-height: 850px; /* Ép nó phải cao ít nhất chừng này */
+    min-height: 100vh;
+height: auto; /* Vẫn giữ 100vh nếu màn hình to hơn 850px */
+    overflow: hidden;
+    background-color: #111;
+}
+
+/* Background Image */
+.transmit-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden; 
+    /* BỔ SUNG: Tô màu đen cho khung nền. 
+       Vì ảnh tai nghe có nền đen, nên nếu có lỡ bị hụt ảnh thì nền đen này sẽ chìm vào nhau, không bị lộ vệt xám nữa. */
+    background-color: #000; 
+}
+
+.transmit-bg img {
+    width: 100%; 
+    height: 100%;
+    
+    /* 🔴 SỬA Ở ĐÂY: Đổi cover thành contain để ảnh không bị phóng to (zoom in) */
+    object-fit: contain; 
+    
+    /* Neo bức ảnh về phía bên trái. 
+       Số 20% là khoảng cách từ viền trái. Bạn có thể chỉnh 15%, 25% để tai nghe nhích qua nhích lại */
+    object-position: 25% center; 
+    
+    filter: brightness(1.2) contrast(1.1);
+    will-change: filter;
+}
+/* Lớp phủ mờ */
+.transmit-overlay {
+    position: absolute;
+    inset: 0;
+    /* Xóa bỏ rgba(0, 0, 0, 0.2) để ảnh không bị ám đen */
+    background: transparent !important;
+    pointer-events: none;
+}
+
+/* Khối nội dung */
+.transmit-content {
+    position: relative;
+    min-height: 100vh; 
+    box-sizing: border-box; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    
+    align-items: flex-start; 
+    text-align: left;        
+    
+    /* 🔴 Đẩy chữ qua thẳng nửa bên phải màn hình (bắt đầu từ mốc 52%) */
+    padding-left: 52%; 
+    padding-right: 5%;
+    
+    color: #fff;
+    z-index: 3;
+}
+/* Typography (Định dạng chữ giống bản gốc) */
+.transmit-content h2 {
+    font-size: 28px; 
+    font-weight: 600;
+    margin: 0 0 5px 0;
+    letter-spacing: 0.5px;
+}
+
+.transmit-content h3 {
+    font-size: 20px; 
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.4); 
+    margin: 0 0 35px 0;
+}
+/* Cần đảm bảo max-width của p không bị tràn */
+.transmit-content p {
+    font-size: 16px; 
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    
+    /* Giảm từ 450px xuống khoảng 380px - 400px để chữ tự rớt dòng sớm hơn, né cái tai nghe */
+    max-width: 400px; 
+    margin: 0;
+}
+/* Responsive cho màn hình < 1200px */
+/* Responsive cho thiết bị di động (TỪ 992PX TRỞ XUỐNG - Mobile/Tablet) */
+/* Responsive cho thiết bị di động (TỪ 992PX TRỞ XUỐNG - Mobile/Tablet) */
+@media (max-width: 992px) {
+
+    /* 1. SECTION */
+   .transmit-story {
+        min-height: auto !important;
+        height: auto !important;
+        overflow: hidden !important; 
+        
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        /* 🔴 SỬA: Đổi từ center sang flex-start để dạt trái toàn khối */
+        align-items: flex-start !important; 
+        background: #000 !important;
+        padding-bottom: 60px !important; 
+    }
+
+#section-transmit {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important; /* 🔴 Đảm bảo ID này cũng dạt trái */
+        gap: 0px !important;
+    }
+
+    /* 2. TEXT */
+   .transmit-content {
+        order: 1 !important;
+        position: relative !important;
+        width: 100% !important;
+        
+        /* 🔴 SỬA: Căn trái nội bộ và chỉnh lại padding */
+        padding: 60px 25px 30px 25px !important; 
+        margin: 0 !important;
+        flex: none !important;
+        
+        display: flex !important;
+        flex-direction: column !important;
+        /* 🔴 SỬA: Ép các thẻ con dạt lề trái */
+        align-items: flex-start !important; 
+        text-align: left !important;   
+        
+        min-height: auto !important;
+        z-index: 5 !important;
+        background: #000 !important;
+    }
+    /* Tinh chỉnh typography mobile */
+    /* Typography */
+    .transmit-content h2 { 
+        font-size: 27px !important; 
+        margin-bottom: 5px !important;
+        width: 100% !important;
+        text-align: left !important;
+    }
+    .transmit-content h3 { 
+        font-size: 27px !important; 
+        margin-bottom: 25px !important;
+        width: 100% !important;
+        text-align: left !important;
+          color: rgba(255, 255, 255, 0.4); 
+    }
+    .transmit-content p { 
+        font-size: 14px !important; 
+        line-height: 1.6 !important;
+        /* 🔴 SỬA: Bỏ margin auto, dùng margin-left: 0 để dính lề trái */
+        margin: 0 !important; 
+        max-width: 350px !important; 
+        text-align: left !important;
+        opacity: 0.85;
+    }
+    /* 3. KHỐI ẢNH (NẰM DƯỚI): Chuẩn bị để căn giữa ảnh tuyệt đối */
+    .transmit-bg {
+        order: 2 !important;
+        position: relative !important; /* Hủy absolute desktop */
+        width: 100% !important;
+        height: 280px !important; /* 🔥 Đặt chiều cao khung chứa cố định để ảnh bám tâm */
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        overflow: visible !important; /* 🔥 QUAN TRỌNG: để ảnh scale được bung ra */
+        background-color: transparent !important;
+        z-index: 1 !important;
+    }
+
+    /* 4. HÌNH ẢNH: CĂN GIỮA TUYỆT ĐỐI */
+    .transmit-bg img {
+        position: absolute !important;
+        /* 🔥 KEY FIX TẠI ĐÂY: Dùng 50% cho cả 2 trục và transform để bám tâm */
+        top: 50% !important;
+        left: 65% !important;
+        
+        /* 🔥 Sửa: translate(-50%, -50%) để tâm ảnh trùng tâm container.
+            scale(1.1) là giá trị vừa đủ để ảnh to lên mà không bị răng cưa. */
+        transform: translate(-50%, -50%) scale(1.1) !important;
+        
+        width: auto !important; /* 🔥 Đổiwidth về auto để contain hoạt động chuẩn */
+        height: 100% !important; /* 🔥 Ép chiều cao ảnh bằng chiều cao khung 280px */
+        object-fit: contain !important; /* Giữ nguyên tỷ lệ, không bị méo */
+        
+        /* Reset object-position của desktop */
+        object-position: center !important; 
+        display: block !important;
+        max-width: none !important;
+    }
+
+    /* 5. ẨN OVERLAY */
+    .transmit-overlay {
+        display: none !important;
+    }
+}
+.bass-boost-story {
+    display: flex;
+    flex-direction: column; /* Xếp theo cột: trên xuống dưới */
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+height: auto;
+    background-color: #0c0c0c;
+  
+}
+
+/* Khối nội dung ở trên */
+.bass-boost-content {
+    width: 100%;
+    max-width: 800px; /* Giới hạn độ rộng để chữ không bị dàn hàng ngang quá dài */
+    text-align: center;
+    margin-bottom: 50px; /* Khoảng cách với ảnh bên dưới */
+    padding: 0 20px;
+}
+
+.bass-boost-content h2 {
+    font-size: 28px;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.bass-boost-content h3 {
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 25px;
+}
+
+.bass-boost-content p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 0 !important;
+}
+
+/* Khối ảnh ở dưới */
+.bass-boost-bg {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.bass-boost-bg img {
+    width: 90%; 
+    max-width: 900px;
+    height: auto;
+    object-fit: contain;
+
+    /* TĂNG ĐỘ SÁNG TẠI ĐÂY */
+    /* brightness(1.2): Làm linh kiện kim loại/driver trông bóng bẩy và sáng hơn */
+    /* contrast(1.1): Giữ cho các chi tiết máy móc sắc sảo, không bị bạc màu */
+    filter: brightness(1.2) contrast(1.1) drop-shadow(0 10px 30px rgba(255,255,255,0.05));
+    
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+/* Khử các thuộc tính absolute cũ nếu còn sót lại */
+.bass-boost-bg, .bass-boost-content {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .bass-boost-story {
+        min-height: auto !important;
+        height: auto !important;
+        background: #1f1f21;
+        /* 🔥 Thêm Flexbox để điều hướng các khối con */
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important; /* Đẩy khối content và bg sang trái */
+        padding: 60px 20px !important;    /* Tạo khoảng cách lề trái đồng bộ */
+    }
+  .bass-boost-content {
+        padding-top: 0 !important;
+        /* 🔥 RESET quan trọng: Xóa bỏ mọi padding lề trái thừa kế từ Desktop */
+        padding-left: 0 !important; 
+        padding-right: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        
+        background: transparent !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important; 
+        text-align: left !important; 
+        margin-bottom: 30px !important;
+    }
+  .bass-boost-bg {
+        position: relative;
+        width: 100%;
+        height: 260px; 
+        overflow: hidden;
+        /* Đảm bảo khối ảnh không chiếm không gian lề của chữ */
+        margin-left: 0 !important;
+    }
+
+    .bass-boost-bg img {
+        position: absolute;
+        top: 50%;
+        /* Chỉnh lại vị trí ảnh nếu linh kiện bị lệch trong file ảnh gốc */
+        left: 45%;
+        transform: translate(-50%, -50%) scale(0.9);
+        width: 85%;
+        height: auto;
+    }
+.bass-boost-content h2 {
+        font-size: 27px !important;
+        line-height: 1.2 !important;
+        color: #fff !important;
+        margin-bottom: 8px !important;
+        text-align: left !important; /* Đảm bảo tiêu đề dạt trái */
+        width: 100%;
+    }
+
+    .bass-boost-content h3 {
+        font-size: 27px !important; /* Thường h3 nên nhỏ hơn h2 một chút trên mobile */
+        color: rgba(255, 255, 255, 0.4) !important;
+        margin-bottom: 20px !important;
+        text-align: left !important;
+        width: 100%;
+    }
+
+    .bass-boost-content p {
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+        color: rgba(255, 255, 255, 0.8) !important;
+        margin: 0 !important;
+        max-width: 320px !important;
+        text-align: left !important;
+    }
+}
+
+
+.Bass-enhancement-story {
+    position: relative;
+    width: 100%; 
+    min-height: 100vh;
+height: auto; 
+    height: auto; 
+    display: flex;
+    flex-direction: column; /* Xếp dọc: Trên xuống dưới */
+    
+    /* Trái ngược với align-items: center, align-items: flex-start */
+    /* Sẽ đẩy các khối con (bg, content) về lề bên trái của section */
+    align-items:center; 
+    
+    background-color: #111;
+    padding: 60px 0;
+}
+
+/* Khối biểu đồ nằm trên - Giữ nguyên căn giữa để biểu đồ nằm giữa màn hình */
+.Bass-enhancement-bg {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: center; /* Giữ biểu đồ nằm giữa khung 1000px */
+}
+
+.Bass-enhancement-bg img {
+    width: 90%; 
+    height: auto;
+    object-fit: contain;
+}
+
+/* Khối nội dung nằm dưới - SỬA LẠI ĐỂ CĂN TRÁI */
+.Bass-enhancement-content {
+    position: relative;
+    width: 100%;
+    /* ÉP CÙNG ĐỘ RỘNG VỚI BIỂU ĐỒ ĐỂ DÓNG THẲNG HÀNG */
+    max-width: 900px; 
+    
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Nội dung bắt đầu từ lề trái của khung 900px */
+    text-align: left;
+    
+    padding: 0 20px; /* Padding nhẹ để không chạm mép màn hình khi thu nhỏ */
+    color: #fff;
+    z-index: 3;
+}
+/* Typography (Căn lại lề trái cho phù hợp) */
+.Bass-enhancement-content h2 {
+    font-size: 37px; 
+    font-weight: 600;
+    margin: 0 0 10px 0;
+    letter-spacing: 0.5px;
+}
+
+.Bass-enhancement-content h3 {
+    font-size: 30px; 
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.4); 
+    margin: 0 0 20px 0;
+}
+
+.Bass-enhancement-content p {
+    font-size: 16px;
+    /* Tăng từ 0.7 lên 0.9 hoặc 1 để chữ trắng sáng hơn */
+    color: rgba(255, 255, 255, 0.95); 
+    line-height: 1.7;
+    max-width: 550px;
+    margin: 0;
+
+    /* Tăng độ đậm của bóng đổ để chữ 'tách' khỏi nền, giúp cảm giác chữ sáng nổi lên */
+    text-shadow: 0px 2px 4px rgba(0, 0, 0, 0.8);
+    
+    /* Optional: Thêm một chút độ dày để chữ rõ hơn */
+    font-weight: 400; 
+    letter-spacing: 0.2px;
+}
+
+/* Tắt overlay vì không còn đè chữ lên ảnh */
+.Bass-enhancement-overlay {
+    
+}
+
+/* Responsive cho Mobile/Tablet: Đưa về giữa lại cho dễ đọc */
+@media (max-width: 992px) {
+    .Bass-enhancement-story {
+        min-height: auto !important; /* 🔥 gỡ 100vh */
+        height: auto !important;
+       
+    }
+    .Bass-enhancement-content {
+        padding-left: 5%;
+        padding-right: 5%;
+        align-items: center;
+        text-align: center;
+    }
+     .Bass-enhancement-content {
+        padding-left: 5%;
+        padding-right: 5%;
+        padding-bottom: 60px; /* 🔥 thêm dòng này */
+
+        align-items: center;
+        text-align: center;
+    }
+    .Bass-enhancement-content h2 {
+    font-size: 27px; 
+    font-weight: 600;
+    margin: 0 0 10px 0;
+    letter-spacing: 0.5px;
+}
+
+.Bass-enhancement-content h3 {
+    font-size: 27px; 
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.4); 
+    margin: 0 0 20px 0;
+}
+
+.Bass-enhancement-content p {
+    font-size: 14px;
+    /* Tăng từ 0.7 lên 0.9 hoặc 1 để chữ trắng sáng hơn */
+    color: rgba(255, 255, 255, 0.95); 
+    line-height: 1.7;
+    max-width: 550px;
+    margin: 0;
+
+    /* Tăng độ đậm của bóng đổ để chữ 'tách' khỏi nền, giúp cảm giác chữ sáng nổi lên */
+    text-shadow: 0px 2px 4px rgba(0, 0, 0, 0.8);
+    
+    /* Optional: Thêm một chút độ dày để chữ rõ hơn */
+    font-weight: 400; 
+    letter-spacing: 0.2px;
+}
+}
+
+/* ===== DESIGN STORY ===== */
+
+.design-story {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+height: auto;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+   
+    overflow: hidden; /* Đảm bảo không bị tràn bóng ra ngoài */
+}
+
+/* NỘI DUNG CHỮ */
+.design-content {
+    width: 100%;
+    max-width: 800px;
+    text-align: center;
+    /* GIẢM margin này xuống để kéo hình ảnh lên gần hơn */
+    margin-bottom: 30px; 
+    z-index: 10;
+    padding: 0 20px;
+}
+
+/* Đặt margin chung cho cả h2 và h3 để tạo khoảng cách đều */
+.design-content h2, 
+.design-content h3 {
+    font-size: 37px;
+    margin-top: 0;      /* Bỏ margin mặc định phía trên */
+    margin-bottom: 20px; /* KHOẢNG CÁCH ĐỀU: Chỉnh con số này theo ý bạn */
+}
+
+.design-content h2 {
+    font-weight: 600;
+    color: #fff;
+}
+
+.design-content h3 {
+    color: rgba(255,255,255,0.4);
+    /* Bỏ margin-bottom riêng lẻ để dùng chung ở trên */
+}
+
+.design-content p {
+    /* Tăng từ 0.8 lên 1.0 để chữ trắng sáng hoàn toàn */
+    color: rgba(255, 255, 255, 1); 
+    
+    /* Hoặc dùng mã màu Hex đơn giản */
+    /* color: #ffffff; */
+
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 16px;
+
+    /* Thêm độ bóng nhẹ để chữ "nổi" và sáng hơn trên nền tối */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    
+    /* Giảm nhẹ độ mờ của font chữ nếu cần (tùy thuộc vào font-family) */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+/* KHỐI HIỂN THỊ HÌNH ẢNH */
+.design-visual {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    /* GIẢM chiều cao khối này để thu hẹp khoảng cách */
+    height: 450px; 
+    display: flex;
+    justify-content: center;
+    /* Căn vật thể sát lên trên thay vì center */
+    align-items: flex-start; 
+    
+    /* Dịch chuyển nhẹ toàn bộ khối hình ảnh lên trên */
+    transform: translateY(-20px);
+}
+/* SLOGAN CHỮ CHẠY DƯỚI */
+.slogan-holder {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 1;
+}
+
+.slogan-1 { width: 100%; opacity: 1; }
+.slogan-2 { width: 60%; opacity: 1; margin-top: 14px; }
+
+/* HỘP SẠC CHÍNH */
+.design-bg {
+    position: relative;
+    z-index: 5;
+    /* Đảm bảo hộp sạc nằm ở vị trí hợp lý trong khối mới */
+    margin-top: 20px;
+}
+.design-bg img {
+    width: 340px;
+    height: auto;
+    display: block;
+    /* Nếu trước đó có animation: caseFloat, bạn hãy xóa dòng đó đi */
+    animation: none !important; 
+}
+
+/* 🔥 HIỆU ỨNG PHẢN CHIẾU (REFLECTION) 🔥 */
+.case-shadow {
+    position: absolute;
+   top: 85%;
+    left: 50%;
+  transform: translateX(-50%);
+    z-index: 4;
+    pointer-events: none;
+    
+    /* Giảm nhẹ opacity tổng thể để bóng không bị quá "gắt" */
+    opacity: 0.85 !important; 
+    display: block !important;
+}
+
+.case-shadow img {
+    width: 340px; 
+    height: auto;
+    
+    /* 🔥 TĂNG BLUR: Tăng từ 1.5px lên 4px để bóng mờ nhòe tự nhiên hơn */
+    filter: brightness(2.2) contrast(1.1) blur(4px); 
+    
+    /* 🔥 LÀM DỊU HÀO QUANG: Giảm độ đậm từ 0.18 xuống 0.12 */
+    background: radial-gradient(
+        ellipse at center, 
+        rgba(255, 255, 255, 0.12) 0%, 
+        transparent 75%
+    );
+}
+
+
+@media (max-width: 768px) {
+    /* 1. SECTION TỔNG: Cho phép co giãn tự nhiên */
+    .design-story {
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto !important;
+        min-height: 100vh !important;
+        
+        background: #000 !important;
+    }
+
+    /* 2. KHỐI CHỮ: Căn giữa và thu gọn lề */
+    .design-content {
+        order: 1 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-bottom: 40px !important; /* Khoảng cách xuống hộp sạc */
+        padding: 0 25px !important;
+        text-align: center !important;
+    }
+
+    .design-content h2 { font-size: 27px !important; margin-bottom: 5px !important; }
+    .design-content h3 { font-size: 27px !important; margin-bottom: 15px !important; }
+    .design-content p { font-size: 14px !important; max-width: 300px !important; margin: 0 auto !important; }
+
+    /* 3. KHỐI HÌNH ẢNH (Hộp sạc + Slogan): Khôi phục thứ tự lớp 🔥 */
+    .design-visual {
+        order: 2 !important;
+        position: relative !important;
+        width: 100% !important;
+         height: 380px !important;  /* Tăng lại height để chứa cả bóng và slogan */
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+       justify-content: flex-start !important;
+        transform: none !important;
+         margin-top: -20px;
+        
+    }
+
+    /* Slogan chữ vàng (Trend Setting) nằm dưới hộp sạc */
+    .slogan-holder {
+        position: absolute !important;
+        top: 45% !important; /* Đẩy xuống sau hộp sạc */
+        width: 100% !important;
+        z-index: 1 !important;
+    }
+    .slogan-1 { width: 100% !important; } /* Phóng to chữ vàng cho giống mẫu */
+    .slogan-2 { 
+        /* 🔥 FIX LỖI OVERRIDE & KHUẤT TẠI ĐÂY */
+        position: relative !important; /* Hủy bỏ absolute nếu bị dính từ desktop */
+        display: block !important;
+        width: 70% !important; /* Tăng nhẹ kích thước để dễ thấy */
+        height: auto !important;
+        margin-top: 10px !important; /* Tạo khoảng cách với slogan chính */
+        opacity: 1 !important; /* Đảm bảo không bị mờ */
+        z-index: 3 !important; /* Ép nổi lên trên */
+    }
+
+    /* Hộp sạc chính nổi lên trên slogan */
+    .design-bg {
+        position: relative !important;
+        z-index: 5 !important;
+        margin: 0 !important;
+    }
+    .design-bg img {
+        width: 240px !important; /* Thu nhỏ hộp sạc lại cho thanh thoát giống ảnh */
+        height: auto !important;
+    }
+
+    /* Bóng đổ và phản chiếu */
+    .case-shadow {
+        position: absolute !important;
+        top: 70% !important; /* Căn sát dưới đáy hộp sạc */
+        z-index: 4 !important;
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+    }
+    .case-shadow img {
+        width: 240px !important;
+       opacity: 0.85 !important; 
+       filter: brightness(2.8) blur(4px) !important; 
+    }
+}
+
+
+.internet-bg span {
+    color: #fff;
+    margin-top: 15px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+.internet-bg img {
+    width: 100%;
+    max-width: 370px; /* Chỉnh kích thước ảnh cho cân đối */
+    height: auto;
+    object-fit: contain;
+}
+/* Khối nội dung nằm dưới - SỬA LẠI ĐỂ CĂN TRÁI */
+.internet-story {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+height: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #111;
+
+    /* 👇 QUAN TRỌNG */
+   
+    margin: 0 auto;        /* căn giữa */
+    padding: 60px 30px;    /* cách lề 30px đúng yêu cầu */
+
+    gap: 40px;             /* tăng nhẹ cho thoáng */
+}
+.internet-bg {
+    /* 4. Cho phép chiếm 50% không gian và dóng về phía bên TRÁI (vào giữa) */
+   flex: 0 0 auto; 
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Căn giữa ảnh và dòng text "5g mỗi bên" */
+    
+    /* Đảm bảo thứ tự hiển thị số 2 */
+    order: 2; 
+}
+.internet-bg .img-caption {
+    margin-top: 10px;
+    font-size: 18px;
+    color: #fff;
+    opacity: 1;
+    text-align: center;
+}
+.internet-content {
+    /* 3. Cho phép chiếm 50% không gian và dóng về phía bên PHẢI (vào giữa) */
+   flex: 0 0 auto; 
+    max-width: 500px; 
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Chữ vẫn dóng lề trái */
+    text-align: left;
+    color: #fff;
+      width: 100%;
+    /* Đảm bảo thứ tự hiển thị số 1 */
+    order: 1; 
+}
+/* Typography (Căn lại lề trái cho phù hợp) */
+.internet-content h2 {
+    font-size: 37px; 
+    font-weight: 600;
+    margin: 0 0 10px 0;
+    letter-spacing: 0.5px;
+}
+
+.internet-content h3 {
+    font-size: 37px; 
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.4); 
+    margin: 0 0 20px 0;
+}
+
+.internet-content p {
+    font-size: 15px; 
+    color: rgb(255, 255, 255);
+    max-width: 300px; /* Cho phép dòng chữ dài hơn khi ở bên trái */
+    margin: 0;
+}
+
+/* Tắt overlay vì không còn đè chữ lên ảnh */
+.internet-overlay {
+    display: none;
+}
+
+@media (max-width: 992px) {
+    /* 1. SECTION TỔNG - ĐỔI SANG DẠT TRÁI */
+    .internet-story {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important; /* 🔥 Đổi từ center sang flex-start để dạt trái */
+        
+        height: auto !important;
+        min-height: auto !important; /* Hủy min-height nếu không cần thiết để tránh trống chân */
+        padding: 60px 25px !important;
+        background-color: #000 !important;
+        overflow: hidden !important;
+    }
+
+    /* 2. KHỐI CHỮ (NẰM TRÊN) - CĂN TRÁI */
+    .internet-content {
+        order: 1 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        align-items: flex-start !important; /* 🔥 ÉP các thẻ con (h2, h3, p) dạt trái */
+        margin: 0 !important;
+        text-align: left !important; /* 🔥 Chữ dóng hàng bên trái */
+    }
+
+   .internet-content h2 { 
+    font-size: 27px !important; /* Fixed 27px */
+    line-height: 1.2 !important;
+    max-width: 100% !important;
+    margin-bottom: 6px !important;
+    text-align: left !important;
+    font-weight: 600; /* Đảm bảo độ đậm cho tiêu đề chính */
+}
+
+.internet-content h3 { 
+    font-size: 27px !important; /* Fixed 27px */
+    color: rgba(255, 255, 255, 0.4) !important;
+    max-width: 100% !important;
+    margin-bottom: 18px !important;
+    text-align: left !important;
+    font-weight: 500;
+}
+
+.internet-content p { 
+    font-size: 14px !important; /* Fixed 14px */
+    line-height: 1.6 !important;
+    max-width: 350px !important; 
+    margin: 0 !important;
+    text-align: left !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+    /* 3. KHỐI ẢNH (NẰM DƯỚI) - CĂN TRÁI */
+    .internet-bg {
+        order: 2 !important;
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important; /* 🔥 Ảnh bám theo lề trái */
+        margin-top: 30px !important;
+    }
+
+    .internet-bg img {
+        width: 90% !important; /* Hơi nhỏ lại một chút để không chạm mép phải */
+        max-width: 320px !important;
+        height: auto !important;
+        display: block !important;
+        padding-left: 0 !important; /* Reset padding nếu có */
+        margin-left: 0 !important;  /* Đảm bảo ảnh không bị đẩy vào giữa */
+    }
+
+    .internet-bg .img-caption {
+        display: none !important; 
+    }
+}
+/* ===== SECTION ===== */
+/* ===== SECTION ===== */
+.fast-pairing-story {
+    background-color: #000 !important;
+    position: relative !important;
+    width: 100% !important;
+    overflow: visible !important;
+  padding: 100px 0 200px 0 !important;
+}
+
+.fast-pairing-inner {
+    display: flex;
+    max-width: 1000px; /* Bóp gọn lại một chút để chữ và ảnh gần nhau hơn */
+    margin: 0 auto;
+    justify-content: center; 
+   
+    align-items: center;
+    background-color: #000 !important;
+}
+
+/* Chia đôi không gian */
+.fast-pairing-content {
+    flex: 0 0 45%;
+    color: #fff;
+    text-align: left;
+}
+
+.fast-pairing-media {
+    flex: 0 0 55%;
+    position: relative !important;
+    /* 🔥 CHÌA KHÓA: Phải có chiều cao này thì bottom: 0 mới hoạt động chuẩn */
+    height: 550px !important; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 50px; /* Tạo khoảng cách với phần chữ nếu cần */
+}
+
+/* VỊ TRÍ ĐIỆN THOẠI TRÊN DESKTOP */
+.fast-pairing-phone {
+    position: absolute !important;
+    top: auto !important;
+    bottom: 0 !important; /* Bám sát đáy của khung 550px */
+    right: 0 !important;
+    width: 280px !important; 
+    z-index: 1 !important;
+    margin: 0 !important; /* Xóa mọi margin dư thừa gây đẩy ảnh */
+}
+
+/* VỊ TRÍ TAI NGHE TRÊN DESKTOP */
+.fast-pairing-earbuds {
+    position: absolute !important;
+    top: auto !important;
+    bottom: 0 !important; /* Bám sát đáy ngang chân điện thoại */
+    left: 80px !important; 
+    width: 300px !important; 
+    z-index: 5 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+}
+.main-img {
+    position: relative;
+    z-index: 10;
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* HIỆU ỨNG PHẢN CHIẾU (Dùng chung cho cả 2) */
+.reflect-img {
+    position: absolute !important;
+    top: 100% !important; /* Bắt đầu ngay tại điểm kết thúc của ảnh chính */
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 100% !important;
+    
+    /* Độ rõ nét bạn đã chọn */
+    opacity: 1 !important;
+    filter: blur(0.8px) brightness(1.5) contrast(1.1) !important;
+    
+    max-height: 200px !important;
+    pointer-events: none;
+}
+
+/* Responsive: Bóp gọn bóng trên mobile */
+/* ============================================================
+   PHẦN RESPONSIVE: CHỮ TRÊN - ẢNH DƯỚI
+   ============================================================ */
+   
+@media (max-width: 992px) {
+    /* 1. TỔNG THỂ SECTION */
+    .fast-pairing-story {
+        /* Tăng padding-bottom để chứa bóng phản chiếu của điện thoại */
+        padding: 80px 0 280px 0 !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    /* 2. ÉP XẾP DỌC: Chữ trước, Ảnh sau */
+  .fast-pairing-inner {
+        display: flex !important;
+        flex-direction: column !important;
+        /* 🔥 SỬA: Đổi từ center sang flex-start để dạt trái toàn bộ nội dung */
+        align-items: flex-start !important; 
+        justify-content: flex-start !important;
+        text-align: left !important; /* 🔥 Đảm bảo chữ dóng hàng trái */
+        padding-left: 25px; /* Tạo khoảng cách an toàn với mép màn hình */
+    }
+
+    /* 3. PHẦN CHỮ (NẰM TRÊN) */
+  .fast-pairing-content {
+        order: 1 !important;
+        width: 100% !important;
+        /* 🔥 SỬA: Bỏ margin auto, dùng margin 0 để sát lề trái */
+        margin: 0 !important; 
+        max-width: 340px !important; 
+        padding: 0 0 40px 0 !important; /* Chỉ giữ padding dưới để tạo khoảng cách với ảnh */
+        flex: none !important;
+        /* 🔥 Đảm bảo nội bộ khối chữ dóng hàng trái */
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        text-align: left !important;
+    }
+
+ .fast-pairing-content h3 {
+    /* 🔥 Chốt cứng 27px đồng bộ với các section khác */
+    font-size: 27px !important; 
+    line-height: 1.2 !important;
+    max-width: 100% !important;
+    
+    /* Ép sát lề trái, chỉ để margin bottom 12px */
+    margin: 0 0 12px 0 !important; 
+    text-align: left !important;
+    font-weight: 600;
+    color: #fff;
+}
+
+.fast-pairing-content p {
+    /* 🔥 Chốt cứng 14px */
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    opacity: 0.9; /* Tăng nhẹ độ rõ cho mobile */
+    
+    /* Triệt tiêu margin auto để bám lề trái */
+    margin: 0 !important; 
+    max-width: 350px !important; /* Giới hạn độ rộng để ngắt dòng đẹp ở lề trái */
+    text-align: left !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+    /* 4. CỤM MEDIA (NẰM DƯỚI) */
+    .fast-pairing-media {
+        order: 2 !important; /* Ép xuống vị trí thứ hai */
+        flex: none !important;
+        position: relative !important;
+        width: 100% !important;
+        max-width: 320px !important; /* Gom gọn 2 ảnh */
+       height: 400px !important;/* Chiều cao đủ để chứa ảnh + bóng phản chiếu */
+        margin: 0 auto !important;
+        background: transparent !important;
+    }
+
+    /* ĐIỆN THOẠI TRÊN MOBILE */
+    .fast-pairing-phone {
+        position: absolute !important;
+        top: 0 !important;
+        right: 0 !important;
+        width: 48% !important; /* Tăng nhẹ kích thước cho dễ nhìn */
+        z-index: 1 !important;
+        bottom: auto !important;
+    }
+
+    /* TAI NGHE TRÊN MOBILE (SÁT CHÂN ĐIỆN THOẠI) */
+  .fast-pairing-earbuds {
+        position: absolute !important;
+        top: auto !important;
+        bottom: -40px !important; /* Cùng giá trị với Phone để ngang chân */
+        left: 5% !important; 
+        width: 55% !important; 
+        z-index: 5 !important;
+    }
+
+    /* ẢNH PHẢN CHIẾU TRÊN MOBILE */
+    .reflect-img {
+        max-height: 250px !important; /* Cho bóng dài ra một chút trên mobile */
+        opacity: 1 !important; /* Giảm nhẹ độ đậm trên mobile cho tự nhiên */
+    }
+}
+/* ===== SMART SENSOR ===== */
+
+/* ===== SMART SENSOR STORY ===== */
+.smart-sensor-story {
+    position: relative;
+    width: 100%;
+    min-height: 80vh; /* Giảm min-height để không bị quá loãng màn hình */
+    padding: 100px 0;
+    background: #000;
+    display: flex;
+    align-items: center; /* Căn giữa toàn bộ nội dung theo chiều dọc */
+    overflow: hidden;
+}
+
+/* KHỐI NỀN XÁM: Sửa lại để gọn gàng hơn */
+.smart-bg {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%); /* Căn giữa tuyệt đối khối xám */
+    width: 65%; 
+    height: 480px; /* Đặt chiều cao cố định để "gọn" bằng với khối ảnh */
+    background: #2C2C2C;
+    z-index: 1;
+}
+
+/* KHUNG NỘI DUNG */
+.smart-sensor-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: center; /* Đảm bảo ảnh và chữ thẳng hàng ngang */
+}
+
+/* ===== PHẦN HÌNH ẢNH ===== */
+.smart-sensor-media {
+    flex: 0 0 50%;
+    display: flex;
+    justify-content: flex-end; /* Đẩy ảnh sát về phía khối xám */
+}
+
+.smart-sensor-banner {
+    width: 480px; /* Tăng nhẹ kích thước ảnh */
+     height: auto;
+    position: relative;
+    margin-right: -70px; /* Đè lên khối xám */
+    z-index: 3;
+    /* Loại bỏ shadow nếu muốn giống mẫu phẳng hoàn toàn, 
+       hoặc để shadow cực nhẹ */
+    box-shadow: 10px 0 40px rgba(0,0,0,0.3);
+     transform: translateY(-90px);
+}
+
+.smart-sensor-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ===== PHẦN CHỮ ===== */
+.smart-sensor-content {
+    flex: 0 0 50%;
+    padding-left: 150px; 
+    color: #fff;
+    box-sizing: border-box;
+
+    /* THÊM CÁC DÒNG NÀY ĐỂ CĂN GIỮA DỌC */
+    display: flex;
+    flex-direction: column; /* Sắp xếp chữ từ trên xuống */
+    justify-content: center; /* Căn giữa nội dung theo trục dọc */
+    min-height: 480px; /* Nên bằng với chiều cao của .smart-bg hoặc ảnh để căn khớp */
+}
+
+.smart-sensor-content h2 {
+    font-size: 37px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-top: 0; /* Xóa margin top mặc định của h2 để không bị lệch */
+    margin-bottom: 20px;
+}
+
+.smart-sensor-content p {
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 400px;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0; /* Đảm bảo không có margin lạ đẩy chữ xuống */
+}
+/* RESPONSIVE: Giữ cho di động cũng gọn */
+/* ===== SMART SENSOR (MOBILE) ===== */
+@media (max-width: 992px) {
+.smart-sensor-story {
+        display: flex !important;
+        flex-direction: column !important;
+        /* 🔥 Đổi sang center để căn giữa toàn bộ khối con */
+        align-items: center !important; 
+        padding: 0 !important; 
+        background: #1a1a1a !important; /* Màu nền tối đồng nhất */
+        position: relative !important;
+        overflow: visible !important;
+    }
+
+.smart-sensor-inner {
+        display: flex !important;
+        flex-direction: column !important;
+        /* 🔥 Căn giữa inner */
+        align-items: center !important; 
+        width: 100% !important;
+    }
+   .smart-sensor-media {
+        order: 1 !important;
+        width: 100% !important;
+        padding: 60px 0 30px 0 !important; /* Giảm bớt padding top cho cân đối */
+        display: flex !important;
+        justify-content: center !important;
+        z-index: 5 !important;
+    }
+
+    .smart-sensor-banner {
+        position: relative !important;
+        width: 85% !important;
+        max-width: 350px !important;
+        margin: 0 auto 30px auto !important; 
+        transform: none !important; /* Xóa lệnh bay của Desktop */
+    }
+
+.smart-sensor-content {
+        order: 2 !important;
+        width: 100% !important;
+        /* 🔥 Chỉnh padding đều 2 bên để text có không gian giãn rộng */
+        padding: 10px 20px 60px 20px !important; 
+        
+        display: flex !important;
+        flex-direction: column !important;
+        /* 🔥 CHÌA KHÓA: Đưa về center để căn giữa toàn khối chữ */
+        align-items: center !important; 
+        
+        /* 🔥 CHÌA KHÓA: text-align center để từng dòng chữ nằm giữa */
+        text-align: center !important;
+        background: transparent !important;
+        min-height: 0 !important; 
+    }
+ .smart-sensor-content h2 {
+        font-size: 27px !important; 
+        line-height: 1.2 !important;
+        color: #fff !important;
+        text-align: center !important; /* 🔥 Căn giữa chữ */
+
+        margin: 0 0 15px 0 !important; 
+
+        /* 🔥 GIÃN RỘNG: Tăng max-width lên để chữ không bị bó hẹp */
+        display: block !important; 
+        width: 100% !important;
+        max-width: 90% !important; /* Cho phép dài ra gần hết màn hình */
+    }
+
+    .smart-sensor-content p {
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+        color: rgba(255, 255, 255, 0.8) !important;
+        text-align: center !important; /* 🔥 Căn giữa chữ */
+        
+        margin: 0 auto !important;
+        
+        /* 🔥 GIÃN RỘNG: Tăng max-width để đoạn văn dài ra */
+        display: block !important;
+        width: 100% !important;
+        max-width: 85% !important; /* Giới hạn nhẹ để dễ đọc hơn h2 một chút */
+    }
+    /* Dọn dẹp các thành phần không cần thiết trên mobile */
+    .smart-bg { display: none !important; }
+}
+
+/* ===== SMART ASSISTANT SECTION ===== */
+/* Tổng thể Section */
+/* Tổng thể giữ nguyên bố cục overlay */
+.smart-assistant-story {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+height: auto; /* Full chiều cao màn hình */
+    min-height: 700px; /* Tránh việc banner quá lùn trên màn hình rộng */
+    background: #000;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+/* ===== BACKGROUND: ÉP NHÂN VẬT SANG PHẢI ===== */
+.smart-assistant-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden; 
+}
+
+.smart-assistant-bg img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+  
+    object-fit: cover; 
+    
+  
+    transform: scale(1.05) translateX(2%); 
+
+   
+    object-position:60% center; 
+
+    display: block;
+}
+
+.smart-assistant-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    
+    z-index: 2;
+}
+
+
+.smart-assistant-content {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+}
+
+
+.smart-container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+
+    display: flex;
+    justify-content: flex-start; 
+   
+}
+.content-box {
+    max-width: 550px; 
+ transform: translateX(90px);
+    
+}
+
+.content-box h2 {
+    font-size: 37px; 
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color:white;
+}
+.content-box p {
+    font-size: 15px; 
+    line-height: 1.7;
+    
+    /* 1. Đưa độ sáng về mức tối đa (Trắng tinh) */
+    color: rgba(255, 255, 255, 1); 
+    
+    /* 2. Tăng độ tương phản bằng cách thêm bóng đổ rất nhẹ */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+
+    /* 3. Đảm bảo nét chữ đủ rõ (tùy chọn) */
+    font-weight: 400; 
+    letter-spacing: 0.3px; /* Giãn nhẹ để ánh sáng không bị dính vào nhau */
+}
+/* THANH GOOGLE */
+.content-link-image {
+    margin-top: 40px;
+}
+
+.content-link-image img {
+    width: 480px; /* Độ rộng thanh Google chuẩn */
+    height: auto;
+}
+
+/* ===== RESPONSIVE: SỬA LẠI ĐỂ KHÔNG BỊ LỖI FORM ===== */
+@media (max-width: 992px) {
+    /* 1. ÉP SECTION XẾP DỌC */
+    .smart-assistant-story {
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto !important;
+        min-height: 100vh !important;
+        padding: 0 !important;
+
+        /* 🔥 GRADIENT CHẠY XUYÊN SUỐT */
+        background: 
+            linear-gradient(
+                180deg,
+                rgba(0,0,0,0.65) 0%,
+                rgba(0,0,0,0.35) 35%,
+                rgba(0,0,0,0.15) 60%,
+                rgba(0,0,0,0.05) 80%,
+                transparent 100%
+            ),
+            radial-gradient(
+                circle at 50% 30%,
+                rgba(255,140,0,0.25),
+                transparent 60%
+            ),
+            linear-gradient(
+                180deg,
+                #6B5A50 0%,
+                #8A6A55 50%,
+                #A87652 100%
+            ) !important;
+    }
+
+
+    /* 2. ÉP KHỐI CHỮ LÊN TRÊN CÙNG */
+  .smart-assistant-content {
+        position: relative !important;
+        z-index: 10 !important;
+        width: 100% !important;
+       padding: 80px 20px 60px 20px !important; /* 🔥 giảm mạnh */
+        /* Giải thích Gradient:
+           - Từ 0% đến 40%: Giữ màu nâu đặc để chữ trắng dễ đọc nhất.
+           - Từ 40% đến 100%: Mờ dần theo đường cong để hòa vào tóc nhân vật.
+        */
+        background: linear-gradient(
+            to bottom, 
+            #2a2623 20%, 
+            #2a2623 40%, 
+            rgba(42, 38, 35, 0.95) 60%, 
+            rgba(42, 38, 35, 0.7) 80%, 
+          linear-gradient(
+    180deg,
+    rgba(0,0,0,0.65) 0%,
+    rgba(0,0,0,0.35) 35%,
+    rgba(0,0,0,0.15) 60%,
+    rgba(0,0,0,0.05) 80%,
+    rgba(168,118,82,1) 100% /* ✅ */
+)
+        ) !important;
+        
+        display: block !important;
+    }
+    .smart-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+    }
+
+    .content-box {
+        transform: none !important; /* Xóa bỏ TranslateX từ Desktop */
+        max-width: 100% !important;
+        text-align: left !important;
+         padding: 0 20px !important;
+    }
+.content-box h2 {
+        font-size: 27px !important;
+        line-height: 1.2 !important;
+        font-weight: 700 !important;
+        color: #ffffff !important;
+      
+         margin: 0 0 30px 0 !important;
+    }
+
+    /* 🔥 BỔ SUNG CSS CHO P (Mô tả) 🔥 */
+    .content-box p {
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+        color: rgba(255, 255, 255, 0.9) !important;
+        margin-bottom: 25px !important;
+        font-weight: 400 !important;
+    }
+    /* 3. ÉP KHỐI ẢNH XUỐNG DƯỚI */
+   .smart-assistant-bg {
+        position: relative !important;
+        order: 2 !important;
+        width: 100% !important;
+        height: 580px !important;
+        display: block !important;
+        overflow: hidden !important; /* Quan trọng: để phần ảnh thừa khi scale không tràn ra ngoài */
+      
+    }
+  .smart-assistant-bg img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+      object-position: 70% 15% !important; /* Đẩy mặt nhân vật thấp xuống tí để không dính gradient */
+        transform: scale(1) !important;
+        transform-origin: center top !important;
+    }
+    /* 4. THANH GOOGLE */
+    .content-link-image {
+        margin-top: 20px !important;
+        text-align: left !important;
+    }
+
+    .content-link-image img {
+        width: 90% !important;
+        max-width: 320px !important;
+        margin: 0 !important;
+    }
+}
+/* SECTION TỔNG */
+.water-resistance-story {
+    position: relative;
+    width: 100%;
+    /* Ép tối thiểu 120vh để không gian mênh mông và sang trọng hơn */
+     min-height: 140vh; 
+    background: #000;
+    overflow: hidden; /* Đổi về hidden để tránh scrollbar ngang lỗi */
+    display: flex;
+    align-items: center;
+}
+
+/* BACKGROUND: CĂN GIỮA TUYỆT ĐỐI THEO KHUNG HÌNH */
+.water-resistance-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none; /* Tránh cản trở việc click vào text */
+}
+
+.water-resistance-bg img {
+    height: 70vh; /* Giảm nhẹ chiều cao từ 70 xuống 60 */
+    width: auto;
+    object-fit: contain;
+    /* Căn giữa chính xác hơn hoặc đẩy xuống dưới một chút */
+  transform: translateY(0);
+   
+}
+
+/* NỘI DUNG: CHIA 3 VÙNG RÕ RỆT */
+.water-resistance-content {
+    position: relative; /* Dùng relative để container có chiều cao thực */
+    z-index: 2;
+    width: 100%;
+    min-height: 120vh;
+}
+
+.water-container {
+    max-width: 1100px;
+    height: 100%;
+    min-height: 120vh;
+    margin: 0 auto;
+    /* Tăng padding để đẩy nội dung dạt ra 2 cực của màn hình */
+     padding: 140px 40px 160px;
+   
+    display: flex;
+    flex-direction: column;
+   justify-content: space-between;/* Đẩy tiêu đề lên TOP, thông số xuống BOTTOM */
+}
+
+/* TIÊU ĐỀ (PHẦN TRÊN) */
+.content-box {
+    max-width: 500px;
+    color: #fff;
+    text-align: left;
+
+    margin-top: -40px;
+    margin-left: clamp(20px, 8vw, 120px); /* 👈 tự co giãn */
+}
+
+.content-box h2 {
+    font-size: 37px; /* Tăng nhẹ cho hoành tráng */
+   
+    line-height: 1.1;
+    margin-bottom: 25px;
+    letter-spacing: -1px;
+}
+  .content-box p {
+        font-size: 16px;
+        margin-bottom: 25px;
+    }
+   
+/* THÔNG SỐ (PHẦN DƯỚI) */
+.durability-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 👈 QUAN TRỌNG */
+    
+    gap: 15px 80px; /* 👈 tăng khoảng cách ngang ở đây */
+    max-width: 900px; /* 👈 giới hạn lại để không bị quá rộng */
+    margin: 0 auto;
+
+    margin-top: auto;
+    padding-top: 80px;
+}
+.durability-item {
+    display: flex;              /* 👈 thêm lại (bạn đang thiếu) */
+    flex-direction: column;
+    gap: 4px;
+}
+
+.durability-item .value {
+    font-size: 25px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1; /* 👈 Giảm line-height để sát chữ hơn */
+    margin: 0;        /* 👈 Xóa margin mặc định */
+}
+
+.durability-item .label {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.2; /* 👈 Giảm line-height */
+    margin: 0;        /* 👈 Xóa margin mặc định */
+    
+}
+
+@media (max-width: 992px) {
+
+    /* ===== RESET LAYOUT ===== */
+    .water-resistance-story {
+        display: flex !important;
+        flex-direction: column !important;
+        min-height: auto !important;
+       padding: 60px 20px 30px !important; /* 🔥 tăng top padding */
+        
+        align-items: center !important;
+    }
+
+    .water-resistance-content,
+    .water-container {
+        display: contents !important;
+        
+    }
+
+    /* ===== TEXT ===== */
+    .content-box {
+        order: 1;
+        text-align: center;
+        margin: 0 0 8px 0 !important; /* 🔥 giảm tối đa khoảng cách */
+    }
+
+    .content-box h2 {
+        font-size: 27px !important;
+        margin-bottom: 6px !important;
+        line-height: 1.2;
+    }
+
+    .content-box p {
+        font-size: 14px;
+        margin-bottom: 0 !important;
+        opacity: 0.85;
+        line-height: 1.5;
+    }
+
+    /* ===== IMAGE ===== */
+    .water-resistance-bg {
+        order: 2;
+        position: relative !important;
+        inset: unset !important;
+
+        margin: 5px 0 12px 0 !important; /* 🔥 sát text */
+        display: flex;
+        justify-content: center;
+    }
+
+    .water-resistance-bg img {
+        width: 100%;
+        max-width: 280px; /* 👈 chuẩn giống mockup */
+        height: auto;
+        display: block;
+    }
+
+    /* ===== SPECS GRID ===== */
+      .durability-list {
+        order: 3;
+
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+ position: relative; 
+      gap: 32px 20px !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding-top: 30px;
+  
+        text-align: left !important; /* 🔥 QUAN TRỌNG */
+    }
+.durability-list::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -20px; /* 👈 khoảng cách từ grid xuống line */
+
+    width: 100%;
+    height: 1px;
+
+    background: rgba(255,255,255,0.2); /* chỉnh sáng ở đây */
+}
+      .durability-item {
+        align-items: flex-start !important; /* 🔥 căn trái */
+        gap: 6px;
+    }
+
+       .durability-item .value {
+        font-size: 25px;
+        font-weight: 600;
+        margin-bottom: 6px;
+    }
+
+    .durability-item .label {
+        font-size: 13px;
+        line-height: 1.4;
+        color: rgba(255,255,255,0.6);
+    }
+}
+
+/* ===== MOBILE NHỎ HƠN ===== */
+
+
+
+/* --- CONTAINER CHÍNH --- */
+.realme-link-story {
+    position: relative;
+    width: 100%;
+    /* Nền của toàn bộ section là màu xám phía dưới */
+    background-color: #2c2c2c;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* TẠO VẠCH CHIA MÀU ĐEN CỐ ĐỊNH */
+.realme-link-story::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* 400px = đúng 1/2 chiều cao của khối ảnh bên dưới (800px) */
+    height: 400px; 
+    background-color: #000000;
+    z-index: 1;
+}
+
+/* KHỐI CHỨA ẢNH (Điểm then chốt để căn giữa) */
+.realme-link-bg {
+    position: relative;
+    width: 100%;
+    min-height: 600px; /* Dùng min-height thay vì height cứng */
+    height: 80vh; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    /* Cách chia màu thông minh: Đen 50%, Xám 50% */
+    background: linear-gradient(to bottom, #000000 50%, #2c2c2c 50%);
+}
+
+.realme-link-bg img {
+    width: 90%;
+    max-width: 710px;
+    height: auto;
+    position: absolute;
+    top: 50%; /* Để ở 50% cho chuẩn tâm */
+    left: 50%;
+    transform: translate(-50%, -50%); /* GSAP sẽ xử lý đè lên cái này */
+}
+/* KHỐI CHỮ */
+.realme-link-content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+   
+    padding-top: 40px; /* 👈 Tạo khoảng trống từ đỉnh khối chữ xuống nội dung */
+    padding-bottom: 80px;
+}
+
+.realme-link-content .smart-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    flex-wrap: wrap; /* Cho phép rớt dòng khi màn hình nhỏ */
+    justify-content: space-between; /* Tự giãn khoảng cách */
+    gap: 40px; 
+}
+
+.realme-link-content .content-box {
+   max-width: 700px;
+    color: #fff;
+    margin-bottom: 40px;
+}
+
+.realme-link-content h2 {
+    font-size: 37px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.realme-link-content p {
+    font-size: 15px;
+   color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+    max-width: 450px;
+}
+
+/* QR & LOGO - Căn giữa đẹp mắt */
+.app-detail-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    /* Chỉnh margin-top để khớp với độ cao dòng (line-height) của tiêu đề */
+    margin-top: 80px; 
+}
+
+.app-info {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Khoảng cách giữa logo và qr sát hơn */
+}
+
+.app-logo img, .app-qr img {
+    width: 65px; /* Tăng kích thước đồng bộ một chút */
+    height: auto;
+   
+    display: block;
+}
+
+.app-link {
+    color: #3884ff;
+    text-decoration: none;
+    font-size: 12px;
+    white-space: nowrap; /* Giữ link trên 1 dòng */
+    opacity: 0.9;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+    .realme-link-story::before {
+        height: 300px; /* Thu nhỏ vùng đen trên mobile */
+    }
+    .realme-link-bg {
+        height: 600px;
+    }
+    .realme-link-bg img {
+        max-width: 85% !important;
+    }
+    .realme-link-content h2 {
+        font-size: 28px;
+    }
+    .app-detail-box {
+    padding: 0 20px; /* 👈 cách lề đẹp hơn */
+    margin-top: 80px;
+}
+}
+
+/* Container tổng */
+/* SECTION TỔNG */
+.section-specs {
+    background-color: #f5f5f7; /* Màu nền xám nhạt Apple */
+    padding: 80px 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.specs-title {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 50px;
+    color: #000000;
+}
+
+/* CARD TRẮNG */
+.specs-container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 20px 60px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.04), 0 20px 40px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.04);
+    box-sizing: border-box;
+}
+
+/* GRID */
+.specs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 80px;
+}
+
+/* ITEM */
+.specs-item {
+    border-bottom: 1px solid #d2d2d7;
+    padding: 35px 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.specs-item.full-width {
+    grid-column: span 2;
+    border-bottom: none; /* Item cuối không gạch chân */
+}
+
+/* LABEL & VALUE */
+.specs-item .label {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #1d1d1f;
+}
+
+.specs-item .value {
+    font-size: 12px;
+    color: #515154;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.specs-item .value p {
+    margin: 0 0 8px 0;
+    
+}
+
+/* PHẦN LƯU Ý (NẰM NGOÀI KHỐI TRẮNG) */
+.specs-disclaimer {
+    max-width: 1080px; /* Giữ nguyên độ rộng tối đa */
+    margin: 40px auto; /* Căn giữa */
+    
+    /* CĂN CHỈNH QUAN TRỌNG: */
+    padding: 20px 0; /* Bỏ padding ngang, dùng padding dọc */
+    background: transparent;
+    border: none; /* Bỏ hoàn toàn viền và gạch ngang */
+    box-shadow: none;
+}
+
+.disclaimer-title {
+    font-size: 12px; /* To hơn (cũ là 14px/16px) */
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #515154; /* Màu đậm hơn cho rõ */
+    padding-left: 0; /* Sát mép trái */
+}
+
+.specs-disclaimer ol {
+    margin: 0;
+    padding-left: 12px; /* Giữ khoảng cách thụt lề cho số */
+}
+
+.specs-disclaimer li {
+    font-size: 12px; /* Kích thước chữ cơ bản to hơn (cũ là 13px/15px) */
+    color: #515154; /* Màu chữ đậm hơn để dễ đọc (cũ là màu xám nhạt) */
+    line-height: 1.8; /* Giãn dòng thoáng */
+    margin-bottom: 18px; /* Khoảng cách giữa các câu rộng hơn */
+    font-weight: 500; /* Hơi đậm một chút */
+    
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+/* Responsive cho di động */
+@media (max-width: 768px) {
+
+    .specs-grid {
+        grid-template-columns: 1fr; /* 🔥 1 cột cho gọn */
+        column-gap: 0;
+    }
+
+    .specs-item {
+        padding: 20px 0; /* 👈 giảm cho gọn */
+    }
+
+    .specs-item .label {
+        font-size: 15px;
+        margin-bottom: 6px;
+    }
+
+    .specs-item .value {
+        font-size: 14px;
+        line-height: 1.5;
+
+        word-break: break-word;       /* 🔥 chống tràn */
+        overflow-wrap: anywhere;      /* 🔥 ép xuống dòng gọn */
+    }
+
+    .specs-item .value p {
+        margin-bottom: 6px; /* 👈 gọn lại */
+    }
+
+    .specs-item.full-width {
+        grid-column: span 1; /* 🔥 tránh bị lệch */
+    }
+}
+
+
+/*======== Respondsive cho tablet ngang, desktop,1920x1080====== */
+
+
+@media (max-width: 1024px) and (min-width: 769px) {
+    /* 1. TOÀN BỘ TIÊU ĐỀ & CHỮ CHUNG */
+    h2, h3, .noise-content h2, .noise-content h3, .chip-content h2, .chip-content h3, 
+    .transparency-content h2, .transparency-content h3, .smart-assistant-content h2 {
+        font-size: 28px !important;
+        margin-bottom: 15px !important;
+    }
+
+    p {
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+        
+    }
+
+    /* 2. FAST PAIRING - FIX NHẢY SECTION & DÍNH TEXT */
+  .fast-pairing-story {
+        min-height: 700px !important; 
+        background-color: #000 !important;
+        display: flex !important;
+        align-items: center !important; /* Căn giữa cụm inner theo chiều dọc */
+       
+        overflow: hidden !important;
+    }
+
+   .fast-pairing-inner {
+        display: flex !important;
+        flex-direction: row !important; /* Chữ trái - Ảnh phải */
+        justify-content: space-between !important;
+        align-items: center !important;
+        width: 100% !important;
+        max-width: 1000px !important;
+        margin: 0 auto !important;
+        padding: 0 50px !important;
+       
+    }
+
+    /* 4. PHẦN CHỮ: Trắng sáng và dạt trái */
+  .fast-pairing-content {
+        flex: 0 0 45% !important;
+        text-align: left !important;
+        z-index: 10 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+
+    .fast-pairing-content h3 {
+        font-size: 32px !important; /* To và rõ như hình mẫu */
+        line-height: 1.2 !important;
+        color: #fff !important;
+        margin-bottom: 20px !important;
+    }
+
+    .fast-pairing-content p {
+        font-size: 15px !important;
+        color: rgba(255, 255, 255, 0.8) !important;
+        max-width: 350px !important;
+        margin: 0 !important;
+    }
+
+    /* 4. KHỐI ẢNH (BÊN PHẢI) */
+   .fast-pairing-media {
+    position: relative;
+    width: 100%;
+    min-height: 800px; /* Chiều cao tối thiểu để chứa ảnh */
+    height: auto !important; /* Cho phép dãn thêm nếu cần */
+    display: flex;
+    align-items: flex-end; /* Đẩy nội dung bám đáy */
+}
+
+    /* ĐIỆN THOẠI - BÁM ĐÁY */
+    .fast-pairing-phone { 
+        width: 260px !important; 
+        position: absolute !important;
+        bottom: 0 !important; /* Bám sát mép dưới */
+        right: 0 !important;
+        z-index: 1 !important;
+    }
+
+    /* TAI NGHE - ĐÈ LÊN ĐIỆN THOẠI */
+    .fast-pairing-earbuds { 
+        width: 280px !important; 
+        position: absolute !important;
+       bottom: 0 !important;
+       left: -2px !important;/* Đè lên điện thoại giống hình mẫu */
+        z-index: 5 !important;
+    
+
+    /* BÓNG PHẢN CHIẾU */
+    .reflect-img {
+        max-height: 150px !important;
+        opacity: 0.9 !important;
+        filter: blur(1px) brightness(1.1) !important;
+    }
+}
+    /* 3. NOISE STORY - FIX DÍNH TEXT */
+    .noise-story {
+        height: 750px !important;
+    }
+    .noise-content {
+        left: 8% !important;
+        top: 60px !important;
+       
+    }
+  .noise-content p {
+        max-width: 450px !important;   /* hoặc 45ch */
+       
+    }
+    /* 4. CHIP STORY - FIX H3 & P */
+    .chip-content {
+        padding-left: 8% !important;
+        padding-top: 80px !important;
+    }
+    .chip-content h3 {
+        max-width: 400px !important; /* 🔥 Fix tràn h3 */
+    }
+    .chip-content p {
+        max-width: 350px !important;
+    }
+
+    /* 5. TRANSPARENCY - FIX MAX-WIDTH */
+    .transparency-content {
+        padding-left: 8% !important;
+    }
+    .transparency-content h2, 
+    .transparency-content h3 {
+        max-width: 450px !important; /* 🔥 Chống đè vào ảnh tai nghe */
+    }
+    .transparency-content p {
+        max-width: 400px !important;
+    }
+
+    /* 6. BLUETOOTH SECTION - FIX P */
+    .bluetooth-content {
+        padding-left: 8% !important;
+    }
+    .bluetooth-content p {
+        max-width: 380px !important; /* 🔥 Chống đè vào hiệu ứng sóng */
+    }
+    .bluetooth-bg {
+        width: 320px !important;
+        height: 320px !important;
+        right: 2% !important;
+    }
+
+    /* 7. SMART ASSISTANT - FIX DÍNH MẶT NHÂN VẬT */
+    .smart-assistant-story {
+        min-height: 700px !important;
+    }
+    .smart-container {
+        padding-left: 2% !important; 
+    }
+    .content-box {
+        max-width: 420px !important; /* 🔥 Thu hẹp để tách khỏi mặt nhân vật */
+        transform: translateX(0) !important; 
+    }
+    .content-link-image img {
+        width: 350px !important; /* Thu nhỏ thanh Google */
+        margin-top: 20px !important;
+    }
+
+    /* 8. SMART SENSOR - ĐỒNG BỘ */
+    .smart-sensor-content {
+        padding-left: 8% !important;
+    }
+    .smart-sensor-content h2, 
+    .smart-sensor-content p {
+        max-width: 380px !important;
+    }
+
+    /* 9. GRID FEATURE */
+    .feature-layout {
+        grid-auto-rows: 200px !important; 
+        gap: 10px !important;
+        padding: 10px !important;
+    }
+}
+
+@media (min-width: 1600px) {
+    /* Giữ nguyên phần padding lề trái cho Content */
+    .noise-content, .chip-content, .transparency-content, 
+    .anc-content, .low-latency-content, .bluetooth-content {
+        padding-left: calc((100vw - 1200px) / 2) !important;
+    }
+
+    .bluetooth-bg {
+        right: calc((100vw - 1200px) / 2) !important;
+    }
+
+    /* 🔥 ĐIỀU CHỈNH ĐẨY ẢNH XUỐNG THẤP HƠN 🔥 */
+   .fast-pairing-story {
+        display: flex !important;
+        align-items: center !important; 
+        /* Căn giữa cụm nội dung so với toàn màn hình, nhưng các phần tử bên trong phải dạt ra */
+        justify-content: center !important; 
+        min-height: 110vh !important;
+        padding-bottom: 300px !important;
+    }
+
+    .fast-pairing-inner {
+        display: flex !important;
+        flex-direction: row !important;
+        /* 🔥 Đẩy Chữ sang trái, Ảnh sang phải */
+        justify-content: space-between !important; 
+        align-items: center !important;
+        width: 100% !important;
+        /* 🔥 Tăng max-width để cụm nội dung dạt ra sát lề container 1200px-1300px */
+        max-width: 1300px !important; 
+        margin: 0 auto !important;
+    }
+    .fast-pairing-content {
+        flex: 0 0 40% !important; /* Chiếm 40% bên trái */
+        text-align: left !important;
+        /* Đảm bảo không có margin auto làm nó nhảy vô giữa */
+        margin: 0 !important; 
+    }
+
+   .fast-pairing-media {
+        flex: 0 0 55% !important; /* Chiếm 55% bên phải */
+        height: 850px !important;
+        margin-top: 150px !important;
+        position: relative !important;
+        display: flex !important;
+        align-items: flex-end !important;
+        /* Đảm bảo khối media dạt về bên phải */
+        justify-content: flex-end !important; 
+    }
+
+    .fast-pairing-phone {
+        width: 380px !important; /* Phóng to thêm một chút cho đỡ lọt thỏm ở 1920px */
+        bottom: 0 !important;
+        right: 0 !important;
+    }
+
+.fast-pairing-earbuds {
+        width: 410px !important;
+        bottom: 0 !important;
+        /* 🔥 Điều chỉnh lại khoảng cách âm để tai nghe nằm giữa khoảng trống */
+        left: 40px !important; 
+        z-index: 5 !important;
+        transform: none !important;
+    }
+    /* Kéo dài bóng phản chiếu để không bị cụt khi ảnh xuống thấp */
+    .reflect-img {
+        max-height: 400px !important;
+        bottom: -400px !important; /* Đảm bảo bóng bắt đầu từ đáy ảnh */
+    }
+}
+
+@media (min-width: 1025px) {
+    .battery-features {
+        gap: 120px !important; /* Tăng khoảng cách cho Desktop lớn */
+    }
+    
+    .smart-sensor-inner {
+        max-width: 1200px !important;
+    }
+    
+    .smart-sensor-content {
+        padding-left: 100px !important;
+    }
+}
+
+/* =====================
+   LAPTOP CHUẨN (1440x900)
+===================== */
+@media (min-width: 1025px) and (max-width: 1599px) {
+    /* 1. ĐIỀU CHỈNH LỀ TRÁI CỐ ĐỊNH (Thay vì dùng calc quá rộng) */
+    .noise-content, .chip-content, .transparency-content, 
+    .anc-content, .low-latency-content, .bluetooth-content,
+    .smart-sensor-content, .realme-link-content .smart-container {
+        padding-left: 10% !important; /* Lề trái 10% là đẹp nhất cho 1440px */
+    }
+
+    /* 2. FAST PAIRING - KHÓA VỊ TRÍ 1440px */
+   .fast-pairing-story {
+        /* Chỉnh min-height vừa đủ, không ép 100vh nếu nội dung quá lớn */
+       min-height: 950px !important;
+        height: auto !important;
+        display: flex !important;
+        align-items: center !important;
+        /* Thêm padding bottom để chừa chỗ cho bóng phản chiếu (reflect-img) */
+       padding: 180px 0 250px 0 !important;
+        overflow: visible !important;
+    }
+
+  .fast-pairing-inner {
+        max-width: 1200px !important;
+        margin: 0 auto !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 40px !important;
+    }
+
+   .fast-pairing-content {
+        flex: 0 0 45% !important;
+        z-index: 10;
+    }
+
+   .fast-pairing-media {
+        /* 🔥 GIẢM CHIỀU CAO: 1000px là quá lớn cho màn hình 1440x900 */
+        height: 650px !important; 
+        flex: 0 0 50% !important;
+        position: relative !important;
+        margin-top: 0 !important;
+        display: flex !important;
+        align-items: flex-end !important; /* Đảm bảo ảnh luôn bám đáy kệ */
+    }
+
+    .fast-pairing-phone {
+        width: 280px !important; 
+        position: absolute !important;
+        bottom: 0 !important;
+        right: 0 !important;
+        z-index: 1;
+    }
+
+   .fast-pairing-earbuds {
+        width: 320px !important;
+        position: absolute !important;
+        bottom: 0 !important;
+        /* Nhích lại gần điện thoại hơn để gom cụm vào giữa cho đẹp */
+        left: 40px !important; 
+        z-index: 5;
+    }
+    .reflect-img {
+        position: absolute !important;
+        top: 100% !important; /* Xuất hiện ngay dưới đáy của .fast-pairing-media */
+        left: 0;
+        width: 100% !important;
+        max-height: 180px !important; /* Thu ngắn bóng lại để không đẩy section sau quá xa */
+        opacity: 0.8 !important;
+        filter: blur(1px) brightness(1.2) !important;
+        pointer-events: none;
+    }
+
+    /* 3. BLUETOOTH - ĐIỀU CHỈNH VỊ TRÍ VÒNG XOAY */
+    .bluetooth-bg {
+        right: 8% !important;
+        transform: translateY(-50%) scale(0.9); /* Thu nhỏ nhẹ hiệu ứng */
+    }
+
+    /* 4. SMART ASSISTANT - Tối ưu cho 1440px */
+    .content-box {
+        max-width: 500px !important;
+        transform: translateX(60px) !important; /* Giảm độ lệch so với 1920px */
+    }
+
+    /* 5. TYPOGRAPHY - Giảm nhẹ size tiêu đề cho cân đối màn hình 14 inch */
+    h2, h3, .noise-content h2, .noise-content h3, .chip-content h2, .chip-content h3, 
+    .realme-link-content h2 {
+        font-size: 34px !important;
+    }
+
+    /* 6. WATER RESISTANCE - Tránh quá dài */
+    .water-resistance-story {
+        min-height: 120vh !important;
+    }
+    .water-resistance-bg img {
+        height: 65vh !important;
+    }
+}
